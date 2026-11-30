@@ -139,4 +139,4 @@ INSERT INTO productos (id_categoria, nombre, descripcion, material, precio, stoc
 -- nuevos que se registran en registro.html se guardan de la misma forma.
 INSERT INTO usuarios (nombre, apellido, email, password_hash, rol) VALUES
  ('Juan','Pérez','cliente@capa3d.com','$2y$10$BcZ08RgjCbn5xsjMxG0c/OUtVlSfDRYxaYiSObC8dTVX/0/W3Ed3O','cliente'),
- ('Ana','Gómez','admin@capa3d.com','$2y$10$md0EGWjW7Bt4pHH6.DKr2O8r/YlXGFfXnh3yPTFbElvdAVRbAQmom','admin');
+ ('Mateo','Gómez','admin@capa3d.com','$2y$10$md0EGWjW7Bt4pHH6.DKr2O8r/YlXGFfXnh3yPTFbElvdAVRbAQmom','admin');
