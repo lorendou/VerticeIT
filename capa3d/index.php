@@ -276,10 +276,20 @@ function e($texto) {
             <!-- id="producto-N": carrito.php vuelve a esta tarjeta después de agregar. -->
             <article class="producto<?= $sinStock ? " agotado" : "" ?>" id="producto-<?= $p["id_producto"] ?>">
               <div class="foto foto-<?= e($slug) ?>">
+                <?php
+                // La columna "imagen" puede tener una RUTA a una foto (img/productos/...)
+                // o un emoji provisorio. preg_match() revisa si termina en .jpg, .png, etc.
+                if (preg_match('/\.(jpe?g|png|webp|svg)$/i', $p["imagen"] ?? "")):
+                ?>
+                  <!-- Foto real del producto: ocupa todo el recuadro (ver .foto-img en el CSS).
+                       Va antes del sello para que el sello quede dibujado encima. -->
+                  <img class="foto-img" src="<?= e($p["imagen"]) ?>" alt="<?= e($p["nombre"]) ?>" loading="lazy">
+                <?php else: ?>
+                  <span class="emoji"><?= e($p["imagen"]) ?></span>
+                <?php endif; ?>
                 <?php if ($sello): ?>
                   <span class="sello <?= $clasesSello[$sello] ?? "sello-top" ?>"><?= e($sello) ?></span>
                 <?php endif; ?>
-                <span class="emoji"><?= e($p["imagen"]) ?></span>
               </div>
               <div class="info">
                 <span class="categoria"><?= e($c["nombre"]) ?></span>
@@ -414,6 +424,8 @@ function e($texto) {
         </div>
         <p>© 2026 Capa3D · Sitio desarrollado por <a href="../index.html"><strong>Vértice IT S.A.S.</strong></a></p>
       </div>
+      <!-- Créditos de las fotos: las licencias Creative Commons piden nombrar al autor y la licencia. -->
+      <p class="creditos">Fotos de filamentos: Creative Tools (CC BY 2.0), Suit (CC BY-SA 4.0) y Tatár Lehel (CC BY-SA 3.0), vía <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>.</p>
     </div>
   </footer>
 

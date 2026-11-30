@@ -225,7 +225,13 @@ if (formProducto) {
     // --- Nombre, categoría y emoji ---
     $("vp-nombre").textContent = nombre || "Nombre del producto";
     $("vp-categoria").textContent = categoria;
-    $("vp-emoji").textContent = emojiElegido ? emojiElegido.value : "📦";
+    // La imagen elegida puede ser una foto (ruta que termina en .jpg, .png...) o un emoji.
+    const valorImagen = emojiElegido ? emojiElegido.value : "📦";
+    const esFoto = /\.(jpe?g|png|webp|svg)$/i.test(valorImagen);   // test(): ¿coincide con el patrón?
+    $("vp-foto-img").hidden = !esFoto;                // muestra la foto...
+    $("vp-emoji").hidden = esFoto;                    // ...o el emoji, nunca los dos
+    if (esFoto) $("vp-foto-img").src = valorImagen;
+    else $("vp-emoji").textContent = valorImagen;
     // El fondo de la foto cambia según la categoría (foto-filamentos, foto-resinas...).
     $("vp-foto").className = "foto foto-" + categoria.toLowerCase();
 

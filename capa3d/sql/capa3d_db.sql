@@ -62,7 +62,7 @@ CREATE TABLE productos (
   material       VARCHAR(30),                      -- PLA, PETG, resina, etc.
   precio         DECIMAL(10,2) NOT NULL CHECK (precio > 0),     -- DECIMAL(10,2) = hasta 10 dígitos, 2 decimales
   stock          INT NOT NULL DEFAULT 0 CHECK (stock >= 0),     -- el stock nunca puede ser negativo
-  imagen         VARCHAR(255),                     -- foto del producto (por ahora, un emoji provisorio)
+  imagen         VARCHAR(255),                     -- imagen del producto: ruta (img/productos/...) o un emoji provisorio
   etiqueta       VARCHAR(20),                      -- sello destacado opcional: "Más vendido", "Nuevo"
   activo         BOOLEAN NOT NULL DEFAULT 1,       -- 1 = se muestra en el catálogo, 0 = oculto
   CONSTRAINT fk_productos_categorias FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
@@ -128,13 +128,13 @@ INSERT INTO categorias (nombre, descripcion) VALUES
 -- Productos: el primer número es el id_categoria (FK) al que pertenecen.
 -- La tienda (index.php) lee estos datos y arma las tarjetas del catálogo:
 --   - descripcion: cada parte separada por " · " se muestra como un chip.
---   - imagen: un emoji provisorio hasta tener las fotos reales.
+--   - imagen: ruta de una imagen (img/productos/...) o un emoji provisorio.
 --   - etiqueta: sello opcional; NULL = sin sello.
 --   - stock 0 = "Sin stock"; menos de 10 = sello "Últimas unidades".
 INSERT INTO productos (id_categoria, nombre, descripcion, material, precio, stock, imagen, etiqueta) VALUES
- (1,'Filamento PLA 1 kg',              '1,75 mm · 190–220 °C · Ideal para empezar',      'PLA',      18500, 40, '🧵', 'Más vendido'),
- (1,'Filamento PETG 1 kg',             '1,75 mm · 230–250 °C · Piezas funcionales',      'PETG',     21900, 25, '🧵', NULL),
- (1,'Filamento TPU flexible 500 g',    '1,75 mm · Shore 95A · Fundas y juntas',          'TPU',      19800, 12, '🧵', NULL),
+ (1,'Filamento PLA 1 kg',              '1,75 mm · 190–220 °C · Ideal para empezar',      'PLA',      18500, 40, 'img/productos/filamento-pla.jpg', 'Más vendido'),
+ (1,'Filamento PETG 1 kg',             '1,75 mm · 230–250 °C · Piezas funcionales',      'PETG',     21900, 25, 'img/productos/filamento-petg.jpg', NULL),
+ (1,'Filamento TPU flexible 500 g',    '1,75 mm · Shore 95A · Fundas y juntas',          'TPU',      19800, 12, 'img/productos/filamento-tpu.jpg', NULL),
  (2,'Resina estándar gris 1 L',        '405 nm · SLA / MSLA · Alto detalle',             'Resina',   32000, 15, '🧪', NULL),
  (2,'Resina lavable en agua 1 L',      '405 nm · Se lava con agua',                      'Resina',   36500,  0, '🧪', NULL),
  (3,'Kit 10 boquillas 0,4 mm',         'Latón · MK8 · Ender 3 / CR-10',                  'Latón',     7900, 60, '🔩', NULL),

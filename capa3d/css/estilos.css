@@ -740,3 +740,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .fila-2, .fila-3 { grid-template-columns: 1fr; }
   .editor-form { padding: 18px; }
 }
+
+
+/* =====================================================================
+   20. Fotos de productos (img/productos/, fotos de Wikimedia Commons)
+   ===================================================================== */
+
+/* La foto ocupa todo el recuadro de la tarjeta. "object-fit: cover" la
+   recorta sin deformarla; el sello (Más vendido, Nuevo...) queda encima. */
+.foto { overflow: hidden; }
+.foto-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.producto:hover .foto-img { transform: scale(1.06); }   /* zoom suave al pasar el mouse */
+.foto .sello { z-index: 1; }
+
+/* Miniatura en la tabla del panel y en el selector del editor. */
+.celda-emoji img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; display: block; margin: 0 auto; }
+.selector-emoji span img { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; }
+
+/* Créditos de las fotos en el pie de página. */
+.creditos { font-size: .72rem; color: #64748B; margin-top: 10px; }
+.creditos a { text-decoration: underline; }

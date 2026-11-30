@@ -121,7 +121,14 @@ function precio($valor) { return "$ " . number_format($valor, 0, ",", "."); }   
           ?>
             <!-- La clase "fila-oculta" atenúa la fila de los productos ocultos. -->
             <tr class="<?= $p["activo"] ? "" : "fila-oculta" ?>">
-              <td class="celda-emoji"><?= e($p["imagen"]) ?></td>
+              <!-- Miniatura: la foto si "imagen" es una ruta, o el emoji si no. -->
+              <td class="celda-emoji">
+                <?php if (preg_match('/\.(jpe?g|png|webp|svg)$/i', $p["imagen"] ?? "")): ?>
+                  <img src="<?= e($p["imagen"]) ?>" alt="">
+                <?php else: ?>
+                  <?= e($p["imagen"]) ?>
+                <?php endif; ?>
+              </td>
               <td><?= e($p["nombre"]) ?></td>
               <td><?= e($p["categoria"]) ?></td>
               <td><?= precio($p["precio"]) ?></td>

@@ -28,7 +28,13 @@ if (($_SESSION["rol"] ?? "") !== "admin") {
 require "conexion.php";
 
 // Listas fijas para los menús desplegables (y para validar lo que llega).
-$emojis    = ["🧵", "🧪", "🔩", "🟫", "🧰", "♨️", "⚙️", "📡", "🌀", "🖨️", "🔧", "🧲", "💡", "📦"];
+// Imágenes posibles: fotos de img/productos/ (descargadas de Wikimedia Commons,
+// con licencia libre) o emojis provisorios.
+$emojis    = ["img/productos/filamento-pla.jpg", "img/productos/filamento-petg.jpg", "img/productos/filamento-tpu.jpg",
+              "🧵", "🧪", "🔩", "🟫", "🧰", "♨️", "⚙️", "📡", "🌀", "🖨️", "🔧", "🧲", "💡", "📦"];
+
+// ¿Es una ruta de imagen (y no un emoji)? Revisa si termina en .jpg, .png, etc.
+function esFoto($valor) { return (bool) preg_match('/\.(jpe?g|png|webp|svg)$/i', $valor ?? ""); }
 $etiquetas = ["" => "Sin sello", "Más vendido" => "Más vendido", "Nuevo" => "Nuevo"];
 
 // Categorías para el menú desplegable.
@@ -243,7 +249,7 @@ function e($texto) { return htmlspecialchars($texto ?? "", ENT_QUOTES, "UTF-8");
                 <?php foreach ($emojis as $em): ?>
                   <label>
                     <input type="radio" name="imagen" value="<?= $em ?>" <?= $datos["imagen"] === $em ? "checked" : "" ?>>
-                    <span><?= $em ?></span>
+                    <span><?php if (esFoto($em)): ?><img src="<?= e($em) ?>" alt="Foto"><?php else: ?><?= $em ?><?php endif; ?></span>
                   </label>
                 <?php endforeach; ?>
               </div>
@@ -279,7 +285,8 @@ function e($texto) { return htmlspecialchars($texto ?? "", ENT_QUOTES, "UTF-8");
           <article class="producto">
             <div class="foto" id="vp-foto">
               <span class="sello" id="vp-sello" hidden></span>
-              <span class="emoji" id="vp-emoji"><?= e($datos["imagen"]) ?></span>
+              <img class="foto-img" id="vp-foto-img" src="<?= esFoto($datos["imagen"]) ? e($datos["imagen"]) : "" ?>" alt="" <?= esFoto($datos["imagen"]) ? "" : "hidden" ?>>
+              <span class="emoji" id="vp-emoji" <?= esFoto($datos["imagen"]) ? "hidden" : "" ?>><?= esFoto($datos["imagen"]) ? "" : e($datos["imagen"]) ?></span>
             </div>
             <div class="info">
               <span class="categoria" id="vp-categoria"></span>
