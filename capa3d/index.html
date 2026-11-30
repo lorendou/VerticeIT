@@ -14,6 +14,7 @@
   <meta name="description" content="Filamentos, resinas, repuestos y upgrades para makers con impresora 3D en casa."> <!-- resumen para Google -->
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">               <!-- ícono de la pestaña -->
   <link rel="stylesheet" href="css/estilos.css">                           <!-- hoja de estilos -->
+  <script src="js/capa3d.js" defer></script>  <!-- interacciones con JavaScript -->
 </head>
 <body>
 
@@ -34,6 +35,9 @@
         <img src="img/logo.svg" alt="Logo de Capa3D">
         <b>Capa<span>3D</span></b>
       </a>
+
+      <!-- Botón ☰ del menú en el celular (lo hace funcionar js/capa3d.js, parte 2) -->
+      <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
 
       <nav class="nav">
         <a href="#inicio">Inicio</a>
@@ -78,16 +82,28 @@
   <section class="seccion" id="catalogo">
     <div class="contenedor">
       <h2>Catálogo</h2>
-      <p class="sub">Elegí una categoría para ir directo a sus productos.</p>
+      <p class="sub">Buscá un producto o filtrá por categoría.</p>
 
       <!-- Accesos a cada categoría (enlaces internos, sin JavaScript) -->
+      <!-- Buscador: filtra los productos mientras se escribe (js/capa3d.js, parte 4).
+           type="search" agrega una "x" para borrar en algunos navegadores. -->
+      <input type="search" id="buscador" class="buscador" placeholder="🔍 Buscar producto, material o impresora (ej.: PETG, Ender 3)..." aria-label="Buscar productos">
+
+      <!-- Botones de categoría.
+           Sin JavaScript son enlaces que saltan a cada sección (#filamentos...).
+           Con JavaScript filtran el catálogo (parte 3); data-categoria indica cuál. -->
       <nav class="filtros">
-        <a class="filtro" href="#filamentos">Filamentos</a>
-        <a class="filtro" href="#resinas">Resinas</a>
-        <a class="filtro" href="#repuestos">Repuestos</a>
-        <a class="filtro" href="#herramientas">Herramientas</a>
-        <a class="filtro" href="#upgrades">Upgrades</a>
+        <a class="filtro activo" href="#catalogo" data-categoria="todos">Todos</a>
+        <a class="filtro" href="#filamentos" data-categoria="filamentos">Filamentos</a>
+        <a class="filtro" href="#resinas" data-categoria="resinas">Resinas</a>
+        <a class="filtro" href="#repuestos" data-categoria="repuestos">Repuestos</a>
+        <a class="filtro" href="#herramientas" data-categoria="herramientas">Herramientas</a>
+        <a class="filtro" href="#upgrades" data-categoria="upgrades">Upgrades</a>
       </nav>
+
+      <!-- Mensaje para cuando la búsqueda no encuentra nada. "hidden" lo deja oculto;
+           el JavaScript lo muestra si no queda ningún producto a la vista. -->
+      <p class="sin-resultados" id="sin-resultados" hidden>😕 No encontramos productos con esa búsqueda. Probá con otra palabra.</p>
 
       <!-- ---------- Filamentos ----------
            Cada categoría tiene un título con id (para que el enlace #filamentos

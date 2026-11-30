@@ -12,6 +12,7 @@
   <title>Crear cuenta | Capa3D</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/capa3d.js" defer></script>  <!-- interacciones con JavaScript -->
 </head>
 <body>
 
@@ -59,6 +60,8 @@
             <label for="password">Contraseña</label>
             <!-- minlength="6": no deja enviar contraseñas de menos de 6 caracteres -->
             <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <!-- Medidor de seguridad: la barra y el texto los actualiza js/capa3d.js (parte 6) -->
+            <div class="medidor" id="medidor"><span></span><small></small></div>
           </div>
 
           <div class="campo">

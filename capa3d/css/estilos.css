@@ -210,3 +210,67 @@ img { max-width: 100%; display: block; }      /* las imágenes no se salen de su
   .login-lateral { padding: 32px 24px; text-align: center; align-items: center; }
   .login-lateral img { width: 90px; margin-bottom: 12px; }
 }
+
+
+/* =====================================================================
+   Estilos de las interacciones con JavaScript (js/capa3d.js)
+   Los que empiezan con ".js" solo se aplican si JavaScript está activo
+   (capa3d.js le agrega la clase "js" a <html>).
+   ===================================================================== */
+
+/* El atributo "hidden" esconde un elemento, pero si el CSS le dio
+   display: grid o flex (como a .grilla y .producto), le gana.
+   Con !important nos aseguramos de que "hidden" siempre esconda. */
+[hidden] { display: none !important; }
+
+/* Botón ☰: oculto en computadora, visible en el celular. */
+.boton-menu {
+  display: none; background: none; border: 1px solid var(--borde); border-radius: 8px;
+  width: 42px; height: 42px; font-size: 1.3rem; cursor: pointer; color: var(--azul);
+}
+
+/* Buscador del catálogo. */
+.buscador {
+  width: 100%; padding: 12px 16px; margin-bottom: 14px; font-size: 1rem;
+  border: 1px solid var(--borde); border-radius: 10px; background: var(--blanco);
+}
+.buscador:focus { outline: 2px solid var(--azul-claro); border-color: transparent; }
+
+/* Botón de categoría elegido (la clase "activo" la pone el JS). */
+.filtro.activo { background: var(--azul); color: #fff; border-color: var(--azul); }
+
+/* Mensaje de "no encontramos productos". */
+.sin-resultados { text-align: center; color: var(--gris); padding: 40px 0; font-size: 1.05rem; }
+
+/* Ojito para mostrar la contraseña: el botón queda encima del campo, a la derecha. */
+.con-ojo { position: relative; display: block; }
+.con-ojo input { padding-right: 44px; }
+.ver-clave {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 4px 6px;
+}
+
+/* Medidor de seguridad de la contraseña (registro.html).
+   El <span> es la barra de color: el JS le cambia el ancho (width)
+   y la clase (debil / media / fuerte) le cambia el color. */
+.medidor { margin-top: 6px; }
+.medidor span { display: block; height: 6px; width: 0; border-radius: 4px; background: #DC2626; transition: width .25s, background .25s; }
+.medidor small { display: block; font-size: .78rem; color: var(--gris); margin-top: 3px; }
+.medidor.media span  { background: #F59E0B; }
+.medidor.fuerte span { background: #16A34A; }
+
+/* Menú en el celular: aparece el botón ☰ y el menú se despliega al tocarlo.
+   (Sin JavaScript, el menú queda oculto en el celular como antes.) */
+@media (max-width: 820px) {
+  .js .boton-menu { display: block; order: 1; }   /* order: 1 = el botón ☰ queda al final de la fila, a la derecha */
+  .js .header .contenedor { flex-wrap: wrap; gap: 8px; }
+  /* Botones del encabezado más compactos, para que logo, carrito, sesión y ☰ entren en una fila. */
+  .js .marca { font-size: 1.2rem; }
+  .js .marca img { width: 36px; }
+  .js .acciones { margin-left: auto; gap: 6px; }
+  .js .acciones .btn { padding: 8px 12px; font-size: .85rem; }
+  .js .nav.abierto {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    width: 100%; order: 3; padding: 8px 0 4px;     /* order: 3 = se ubica debajo del logo y los botones */
+  }
+}

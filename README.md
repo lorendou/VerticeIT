@@ -3,7 +3,16 @@
 Proyecto para la facultad. **Vértice IT S.A.S.** es una consultora IT unipersonal (único socio: Lorenzo Mondo).
 Su cliente (imaginario) es **Capa3D**, una tienda online de insumos para impresión 3D que le encargó su sitio.
 
-Tecnologías: **HTML5, CSS3, PHP y MySQL**. Todo el código está comentado en castellano.
+Tecnologías: **HTML5, CSS3, JavaScript, PHP y MySQL**. Todo el código está comentado en castellano.
+
+## Interacciones con JavaScript
+
+El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encima.
+
+| Archivo | Qué agrega |
+| --- | --- |
+| `js/vertice.js` | Menú ☰ en el celular, sombra del encabezado al bajar, animación de las secciones al aparecer, cifras con contador animado, botón "volver arriba", contador de caracteres en el formulario de contacto y botón para ver la contraseña |
+| `capa3d/js/capa3d.js` | Menú ☰ en el celular, buscador en vivo del catálogo, filtros por categoría sin recargar, botón para ver la contraseña, medidor de seguridad de la contraseña y aviso si las contraseñas del registro no coinciden |
 
 ## Estructura
 

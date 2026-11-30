@@ -14,6 +14,7 @@
      7. Tarjetas                    15. Login y panel de administración
      8. Cifras y bloques            16. Llamado a la acción y pie
                                     17. Adaptable a tablet y celular
+                                    18. Interacciones con JavaScript
    ===================================================================== */
 
 
@@ -323,4 +324,69 @@ ul { list-style: none; }                      /* listas sin viñetas (las dibuja
   .proceso { grid-template-columns: repeat(2, 1fr); }
   .footer .columnas { grid-template-columns: 1fr; }
   .tabla td:first-child { white-space: normal; }
+}
+
+
+/* =====================================================================
+   18. Estilos de las interacciones con JavaScript (js/vertice.js)
+   Muchos empiezan con ".js": solo se aplican si JavaScript está activo
+   (el archivo vertice.js le agrega la clase "js" a <html>). Así, si no
+   hay JavaScript, nada queda escondido.
+   ===================================================================== */
+
+/* Botón ☰ del menú: oculto en computadora, aparece en el celular (ver abajo). */
+.boton-menu {
+  display: none; background: none; border: 1px solid var(--borde); border-radius: 8px;
+  width: 42px; height: 42px; font-size: 1.3rem; cursor: pointer; color: var(--azul);
+}
+
+/* Sombra del encabezado cuando se bajó la página (parte 3 del JS). */
+.header { transition: box-shadow .2s; }
+.header.con-sombra { box-shadow: 0 4px 18px rgba(15,23,42,.08); }
+
+/* Aparición al hacer scroll (parte 4 del JS):
+   "revelar" = estado inicial (transparente y 24px más abajo);
+   "visible" = estado final. "transition" hace el paso de uno a otro suave. */
+.js .revelar { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.js .revelar.visible { opacity: 1; transform: none; }
+/* La tarjeta, una vez visible, vuelve a subir al pasar el mouse. */
+.js .tarjeta.revelar.visible:hover { transform: translateY(-3px); }
+
+/* Botón "volver arriba" (parte 6 del JS): fijo abajo a la derecha, oculto hasta bajar. */
+.boton-arriba {
+  position: fixed; right: 20px; bottom: 20px; z-index: 20;
+  width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--naranja); color: #fff; font-size: 1.3rem; font-weight: 800;
+  box-shadow: 0 6px 16px rgba(0,0,0,.2);
+  opacity: 0; pointer-events: none; transform: translateY(10px); transition: .25s;  /* invisible y no se puede tocar */
+}
+.boton-arriba.mostrar { opacity: 1; pointer-events: auto; transform: none; }
+.boton-arriba:hover { filter: brightness(1.08); }
+
+/* Contador de caracteres del mensaje (parte 7 del JS). */
+.contador { display: block; margin-top: 4px; font-size: .8rem; color: var(--gris); }
+.contador.ok { color: #16A34A; }
+
+/* Ojito para mostrar la contraseña (parte 8 del JS):
+   el envoltorio es "relative" y el botón "absolute", así queda encima del campo, a la derecha. */
+.con-ojo { position: relative; display: block; }
+.con-ojo input { padding-right: 44px; }
+.ver-clave {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 4px 6px;
+}
+
+/* Menú en el celular: el botón ☰ aparece y el menú queda escondido hasta tocarlo. */
+@media (max-width: 720px) {
+  .js .header .contenedor { justify-content: space-between; }   /* logo a la izquierda, botón a la derecha */
+  .js .boton-menu { display: block; }
+  .js .nav { display: none; width: 100%; flex-direction: column; gap: 2px; padding-bottom: 8px; }
+  .js .nav.abierto { display: flex; }        /* "abierto" lo agrega el JS al tocar ☰ */
+  .js .nav a { padding: 10px 12px; font-size: 1rem; }
+}
+
+/* Si la persona configuró su sistema para "reducir el movimiento",
+   respetamos eso y sacamos las animaciones (accesibilidad). */
+@media (prefers-reduced-motion: reduce) {
+  .js .revelar { opacity: 1; transform: none; transition: none; }
 }

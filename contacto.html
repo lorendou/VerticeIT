@@ -13,6 +13,8 @@
   <title>Contacto | Vértice IT S.A.S.</title>
   <link rel="icon" href="img/logo-vertice.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/vertice.css">
+  <!-- JavaScript de las interacciones. "defer" = se ejecuta cuando terminó de cargar el HTML -->
+  <script src="js/vertice.js" defer></script>
 </head>
 <body>
 
@@ -23,6 +25,8 @@
         <img src="img/logo-vertice.svg" alt="Logo de Vértice IT">
         <b>Vértice <span>IT</span><small>S.A.S.</small></b>
       </a>
+      <!-- Botón ☰ del menú en el celular (lo hace funcionar js/vertice.js) -->
+      <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav class="nav">
         <a href="index.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>

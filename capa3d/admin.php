@@ -35,6 +35,7 @@ $productos = mysqli_query($conexion,
   <title>Panel de administración | Capa3D</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/capa3d.js" defer></script>  <!-- interacciones con JavaScript -->
 </head>
 <body>
 

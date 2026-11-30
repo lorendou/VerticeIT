@@ -13,6 +13,8 @@
   <meta name="description" content="Consultora IT: desarrollo web, e-commerce, soporte e infraestructura para pymes y emprendedores."> <!-- resumen para Google -->
   <link rel="icon" href="img/logo-vertice.svg" type="image/svg+xml">        <!-- ícono de la pestaña -->
   <link rel="stylesheet" href="css/vertice.css">                            <!-- conecta la hoja de estilos -->
+  <!-- JavaScript de las interacciones. "defer" = se ejecuta cuando terminó de cargar el HTML -->
+  <script src="js/vertice.js" defer></script>
 </head>
 <body>
 
@@ -25,6 +27,8 @@
         <img src="img/logo-vertice.svg" alt="Logo de Vértice IT"> <!-- alt: texto si la imagen no carga -->
         <b>Vértice <span>IT</span><small>S.A.S.</small></b>
       </a>
+      <!-- Botón ☰ del menú en el celular (lo hace funcionar js/vertice.js) -->
+      <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <nav class="nav"> <!-- <nav> indica que es el menú de navegación -->
         <a href="index.html" class="activo">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
@@ -84,11 +88,12 @@
 
   <!-- ===== Cifras: datos rápidos de la consultora ===== -->
   <section class="seccion blanca">
+    <!-- data-hasta = número final del contador animado (js/vertice.js, parte 5) -->
     <div class="contenedor cifras">
-      <div class="cifra"><strong>7</strong><span>etapas: de la idea al mantenimiento</span></div>
-      <div class="cifra"><strong>2</strong><span>semanas por entrega (Scrum)</span></div>
-      <div class="cifra"><strong>100%</strong><span>sitios adaptables a celular</span></div>
-      <div class="cifra"><strong>10</strong><span>e-commerce como meta a 2 años</span></div>
+      <div class="cifra"><strong data-hasta="7">7</strong><span>etapas: de la idea al mantenimiento</span></div>
+      <div class="cifra"><strong data-hasta="2">2</strong><span>semanas por entrega (Scrum)</span></div>
+      <div class="cifra"><strong data-hasta="100" data-sufijo="%">100%</strong><span>sitios adaptables a celular</span></div>
+      <div class="cifra"><strong data-hasta="10">10</strong><span>e-commerce como meta a 2 años</span></div>
     </div>
   </section>
 

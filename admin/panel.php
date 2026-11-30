@@ -35,6 +35,7 @@ $total = mysqli_num_rows($consultas);
   <title>Panel | Vértice IT S.A.S.</title>
   <link rel="icon" href="../img/logo-vertice.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/vertice.css">
+  <script src="../js/vertice.js" defer></script> <!-- interacciones (ojito de la contraseña, sombra del encabezado) -->
 </head>
 <body>
 
