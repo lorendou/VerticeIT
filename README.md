@@ -1,6 +1,6 @@
 # Vértice IT S.A.S. — Consultora de tecnología
 
-Proyecto para la facultad. **Vértice IT S.A.S.** es una consultora IT unipersonal (único socio: Lorenzo Mondo).
+Proyecto escolar. **Vértice IT S.A.S.** es una consultora IT unipersonal (único socio: Lorenzo Mondo).
 Su cliente (imaginario) es **Capa3D**, una tienda online de insumos para impresión 3D que le encargó su sitio.
 
 Tecnologías: **HTML5, CSS3, JavaScript, PHP y MySQL**. Todo el código está comentado en castellano.
