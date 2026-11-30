@@ -17,6 +17,7 @@
 //    6. Botón "volver arriba".
 //    7. Contador de caracteres en el mensaje de contacto.
 //    8. Botón para mostrar u ocultar la contraseña.
+//    9. Panel: guardar el checkbox "Atendida" sin recargar la página.
 // =====================================================================
 
 
@@ -191,5 +192,47 @@ document.querySelectorAll('input[type="password"]').forEach(function (campo) {
     campo.type = oculta ? "text" : "password";       // cambiar al otro modo
     boton.textContent = oculta ? "🙈" : "👁";
     boton.setAttribute("aria-label", oculta ? "Ocultar contraseña" : "Mostrar contraseña");
+  });
+});
+
+
+// ---------- 9. Checkbox "Atendida" del panel (admin/panel.php) ----------
+// Sin JavaScript, el admin tilda el checkbox y aprieta "Guardar".
+// Con JavaScript, al tildarlo se guarda solo: mandamos el formulario por
+// detrás con fetch() (sin recargar la página) y actualizamos la fila.
+document.querySelectorAll(".form-atendida").forEach(function (formulario) {
+  const casilla = formulario.querySelector('input[type="checkbox"]');
+  const fila = formulario.closest("tr");   // closest() busca el <tr> que contiene al formulario
+
+  // El evento "change" se dispara cuando se tilda o destilda.
+  casilla.addEventListener("change", function () {
+    // FormData junta todos los campos del formulario (token, id, atendida...).
+    const datos = new FormData(formulario);
+    datos.append("ajax", "1");   // le avisa a panel.php que responda corto (JSON), sin recargar
+
+    // fetch() manda el pedido al servidor "por detrás".
+    fetch(formulario.action, { method: "POST", body: datos })
+      .then(function (respuesta) {
+        if (!respuesta.ok) throw new Error("Error " + respuesta.status);   // ok = respuesta 200
+        return respuesta.json();                                           // lee el JSON {ok, atendida}
+      })
+      .then(function () {
+        // Se guardó: atenuamos (o no) la fila y actualizamos el contador de pendientes.
+        fila.classList.toggle("atendida", casilla.checked);
+        const contador = document.querySelector("#contador-pendientes");
+        if (contador) {
+          // parseInt() lee el número del principio del texto ("3 pendiente(s)" → 3).
+          let pendientes = parseInt(contador.textContent, 10);
+          pendientes += casilla.checked ? -1 : 1;
+          contador.textContent = pendientes + " pendiente(s)";
+          contador.className = pendientes > 0 ? "texto-pendiente" : "texto-ok";
+        }
+      })
+      .catch(function () {
+        // Si falló (por ejemplo, se cortó la conexión), volvemos el checkbox
+        // a como estaba y avisamos.
+        casilla.checked = !casilla.checked;
+        alert("No se pudo guardar el cambio. Probá de nuevo.");
+      });
   });
 });

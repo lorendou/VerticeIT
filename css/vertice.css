@@ -15,6 +15,7 @@
      8. Cifras y bloques            16. Llamado a la acción y pie
                                     17. Adaptable a tablet y celular
                                     18. Interacciones con JavaScript
+                                    19. Panel: consultas atendidas y exportar
    ===================================================================== */
 
 
@@ -390,3 +391,35 @@ ul { list-style: none; }                      /* listas sin viñetas (las dibuja
 @media (prefers-reduced-motion: reduce) {
   .js .revelar { opacity: 1; transform: none; transition: none; }
 }
+
+
+/* =====================================================================
+   19. Panel de la consultora: consultas atendidas y exportar (admin/panel.php)
+   ===================================================================== */
+
+/* Título con el botón "Exportar a Excel" a la derecha. */
+.panel-titulo { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.panel-titulo h1 { margin-bottom: 4px; }
+.panel-titulo .acceso-sub { margin-bottom: 0; }
+.texto-pendiente { color: #B45309; }   /* ámbar: quedan consultas sin atender */
+.texto-ok { color: #16A34A; }          /* verde: no queda ninguna pendiente */
+
+/* Filtros Todas / Pendientes / Atendidas, como botones redondeados. */
+.filtros-panel { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.filtros-panel a { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--blanco); font-weight: 600; font-size: .9rem; color: var(--gris); }
+.filtros-panel a:hover { border-color: var(--azul); color: var(--azul); }
+.filtros-panel a.activo { background: var(--azul); border-color: var(--azul); color: #fff; }
+
+/* En esta tabla la primera columna es el checkbox (no el texto en negrita azul). */
+.tabla-consultas td:first-child { width: 90px; text-align: center; }
+.tabla-consultas td { font-size: .92rem; }
+.form-atendida { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.check-atendida input { width: 20px; height: 20px; cursor: pointer; accent-color: var(--naranja); }  /* accent-color = color del tilde */
+.btn-guardar { border: 1px solid var(--borde); background: var(--blanco); border-radius: 6px; padding: 3px 8px; font-size: .78rem; cursor: pointer; }
+.js .btn-guardar { display: none; }    /* con JavaScript se guarda solo: el botón no hace falta */
+.link-mail { color: var(--azul-medio); }
+
+/* Consulta atendida: fila atenuada (el checkbox se sigue viendo bien). */
+.tabla-consultas tr.atendida td { opacity: .55; }
+.tabla-consultas tr.atendida td:first-child { opacity: 1; }
+.tabla-consultas tr { transition: opacity .2s; }

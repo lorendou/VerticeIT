@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS consultas (
   email          VARCHAR(100) NOT NULL,           -- su email, para poder responderle
   servicio       VARCHAR(50)  NOT NULL,           -- el servicio que eligió en la lista
   mensaje        TEXT         NOT NULL,           -- lo que nos cuenta de su proyecto
-  fecha          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP  -- cuándo llegó
+  fecha          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, -- cuándo llegó
+  atendida       TINYINT(1)   NOT NULL DEFAULT 0  -- 0 = pendiente, 1 = ya se respondió (checkbox del panel)
 );
 
 -- ---------------------------------------------------------------------

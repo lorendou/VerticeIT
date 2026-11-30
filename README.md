@@ -11,7 +11,7 @@ El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encim
 
 | Archivo | Qué agrega |
 | --- | --- |
-| `js/vertice.js` | Menú ☰ en el celular, sombra del encabezado al bajar, animación de las secciones al aparecer, cifras con contador animado, botón "volver arriba", contador de caracteres en el formulario de contacto y botón para ver la contraseña |
+| `js/vertice.js` | Menú ☰ en el celular, sombra del encabezado al bajar, animación de las secciones al aparecer, cifras con contador animado, botón "volver arriba", contador de caracteres en el formulario de contacto, botón para ver la contraseña y guardado del checkbox "Atendida" sin recargar |
 | `capa3d/js/capa3d.js` | Menú ☰ en el celular, buscador en vivo del catálogo, filtros por categoría sin recargar, botón para ver la contraseña, medidor de seguridad de la contraseña, aviso si las contraseñas del registro no coinciden y vista previa en vivo del producto en el panel del admin |
 
 ## Estructura
@@ -35,9 +35,10 @@ El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encim
 | `contacto.php` | Valida el formulario y lo guarda en la tabla `consultas` |
 | `conexion.php` | Conexión a la base `vertice_db` |
 | `admin/login.html` + `admin/login.php` | Inicio de sesión del administrador (contraseña con hash) |
-| `admin/panel.php` | Lista las consultas recibidas (protegido por sesión) |
+| `admin/panel.php` | Lista las consultas recibidas (protegido por sesión), con filtros Todas / Pendientes / Atendidas y un checkbox "Atendida" que se guarda solo (con token CSRF) |
+| `admin/exportar.php` | Descarga las consultas en un `.csv` para Excel (separador `;`, tildes bien, protegido contra fórmulas) |
 | `admin/logout.php` | Cierra la sesión |
-| `sql/vertice_db.sql` | Crea la base `vertice_db`: tablas `usuarios` y `consultas` |
+| `sql/vertice_db.sql` | Crea la base `vertice_db`: tablas `usuarios` y `consultas` (con la columna `atendida`) |
 | `css/vertice.css` | Estilos del sitio, adaptable a celular |
 | `img/logo-vertice.svg` | Logo de Vértice IT |
 
