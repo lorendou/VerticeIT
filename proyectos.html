@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     proyectos.html — Proyectos de la consultora
+     Presenta el caso de nuestro cliente Capa3D (tienda online de insumos
+     para impresión 3D) y enlaza a la tienda funcionando, que está en la
+     carpeta capa3d/. (El encabezado y el pie son iguales a los de index.html.)
+     ===================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos | Vértice IT S.A.S.</title>
+  <link rel="icon" href="img/logo-vertice.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/vertice.css">
+</head>
+<body>
+
+  <!-- ===== Encabezado ("activo" en Proyectos) ===== -->
+  <header class="header">
+    <div class="contenedor">
+      <a href="index.html" class="marca">
+        <img src="img/logo-vertice.svg" alt="Logo de Vértice IT">
+        <b>Vértice <span>IT</span><small>S.A.S.</small></b>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html" class="activo">Proyectos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Banner de la página ===== -->
+  <section class="banner-pagina">
+    <div class="contenedor">
+      <h1>Proyectos</h1>
+      <p>Lo que construimos para nuestros clientes.</p>
+    </div>
+  </section>
+
+  <!-- ===== Caso: Capa3D =====
+       Tarjeta grande de dos columnas: a la izquierda el logo del cliente
+       y el estado del proyecto; a la derecha el problema, la solución,
+       las tecnologías usadas y los botones para ver la tienda. -->
+  <section class="seccion">
+    <div class="contenedor">
+      <article class="caso">
+        <div class="caso-visual">
+          <img src="capa3d/img/logo.svg" alt="Logo de Capa3D">
+          <b>Capa<span>3D</span></b>
+          <span class="estado">En desarrollo · Etapa 1 entregada</span>
+        </div>
+        <div class="caso-info">
+          <span class="cliente">Cliente: Capa3D · E-commerce</span>
+          <h3>Tienda online de insumos para impresión 3D</h3>
+          <p>Capa3D vende filamentos, resinas, repuestos, herramientas y upgrades a personas que tienen una impresora 3D en su casa (hobbistas y makers).</p>
+
+          <h4>El problema</h4>
+          <p>El maker compraba insumos en sitios genéricos, sin filtros por material o diámetro y sin saber si un repuesto era compatible con su impresora.</p>
+
+          <h4>Nuestra solución</h4>
+          <p>Un catálogo especializado por categoría y material, con información técnica de cada producto (temperatura, diámetro, compatibilidad), registro e inicio de sesión de clientes con contraseñas cifradas y un panel para el administrador conectado a la base de datos MySQL.</p>
+
+          <!-- "Chips": etiquetas con las tecnologías del proyecto -->
+          <div class="chips">
+            <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Mercado Pago</span><span class="chip">Diseño adaptable</span>
+          </div>
+
+          <!-- Links a la tienda real, que está en la carpeta capa3d/ -->
+          <a href="capa3d/index.html" class="btn btn-naranja">Ver la tienda</a>
+          <a href="capa3d/login.html" class="btn btn-azul">Probar el login</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Alcance: qué se entregó y qué falta ===== -->
+  <section class="seccion blanca">
+    <div class="contenedor">
+      <div class="titulo">
+        <div class="linea"></div>
+        <h2>Alcance del proyecto Capa3D</h2>
+        <p>Lo dividimos en etapas para que el cliente vea avances en cada entrega.</p>
+      </div>
+      <div class="grilla-2">
+        <article class="tarjeta">
+          <div class="icono">✅</div>
+          <h3>Etapa 1: entregada</h3>
+          <ul>
+            <li>Página principal con catálogo por categorías</li>
+            <li>Registro de clientes con contraseña cifrada (hash)</li>
+            <li>Inicio de sesión validado contra la base de datos</li>
+            <li>Roles de cliente y administrador</li>
+            <li>Panel del administrador con los productos</li>
+            <li>Base de datos con 6 tablas, claves primarias y foráneas</li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <div class="icono">🗓️</div>
+          <h3>Próximas etapas</h3>
+          <ul>
+            <li>Búsqueda y filtros por material</li>
+            <li>Carrito de compras y pago con Mercado Pago</li>
+            <li>Seguimiento del estado del pedido</li>
+            <li>Alta, baja y modificación de productos y control de stock</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Llamado a la acción ===== -->
+  <section class="cta">
+    <div class="contenedor">
+      <h2>¿Querés que tu negocio sea el próximo?</h2>
+      <p>Contanos qué necesitás y lo hacemos realidad.</p>
+      <a href="contacto.html" class="btn">Contactanos</a>
+    </div>
+  </section>
+
+  <!-- ===== Pie (igual en todas las páginas) ===== -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="columnas">
+        <div>
+          <a href="index.html" class="marca"><img src="img/logo-vertice.svg" alt=""><b>Vértice <span>IT</span></b></a>
+          <p>Soluciones web y de comercio electrónico para pymes y emprendedores.</p>
+        </div>
+        <div>
+          <strong>Secciones</strong>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="admin/login.html">Acceso administrador</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Contacto</strong>
+          <ul>
+            <li>Av. Corrientes 1234, piso 5, CABA</li>
+            <li>lorendou08@gmail.com</li>
+            <li>(011) 4000-2020</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© 2026 Vértice IT S.A.S. · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

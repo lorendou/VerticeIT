@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     registro.html — Crear una cuenta de cliente en Capa3D
+     El formulario manda los datos a registro.php, que guarda al nuevo
+     cliente en la tabla "usuarios" con la contraseña CIFRADA (hash).
+     Tiene el mismo diseño que login.html (panel azul + formulario).
+     ===================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">                                                    <!-- permite tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- se adapta al celular -->
+  <title>Crear cuenta | Capa3D</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="login-pagina">
+
+    <!-- ===== Panel lateral con la marca ===== -->
+    <section class="login-lateral">
+      <img src="img/logo.svg" alt="Logo de Capa3D">
+      <h1>Creá tu cuenta</h1>
+      <p>Registrate para comprar más rápido, guardar tu dirección de envío y seguir tus pedidos.</p>
+    </section>
+
+    <!-- ===== Formulario de registro ===== -->
+    <section class="login-form-zona">
+      <div class="login-caja">
+        <a href="index.html" class="volver">← Volver a la tienda</a>
+
+        <h2>Crear cuenta</h2>
+        <p class="sub">Completá tus datos. Todos los campos son obligatorios.</p>
+
+        <!-- Avisos ocultos: registro.php vuelve acá con "#existe" o "#error"
+             al final de la dirección y el CSS (:target) muestra el que corresponde. -->
+        <div class="mensaje-error" id="existe">Ya hay una cuenta con ese email. <a href="login.html">Iniciá sesión</a>.</div>
+        <div class="mensaje-error" id="error">Revisá los datos: las contraseñas deben coincidir y tener al menos 6 caracteres.</div>
+
+        <!-- action = a dónde se mandan los datos; method="post" = viajan ocultos -->
+        <form action="registro.php" method="post">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" maxlength="50" required>
+          </div>
+
+          <div class="campo">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" maxlength="50" required>
+          </div>
+
+          <div class="campo">
+            <label for="email">Email</label>
+            <!-- type="email": el navegador revisa que tenga formato de email -->
+            <input type="email" id="email" name="email" placeholder="tu@email.com" maxlength="100" required>
+          </div>
+
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <!-- minlength="6": no deja enviar contraseñas de menos de 6 caracteres -->
+            <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+          </div>
+
+          <div class="campo">
+            <label for="confirmar">Repetir contraseña</label>
+            <!-- Se pide dos veces para evitar errores de tipeo. registro.php revisa que coincidan. -->
+            <input type="password" id="confirmar" name="confirmar" placeholder="Repetila" minlength="6" required>
+          </div>
+
+          <button type="submit" class="btn btn-primario">Crear cuenta</button>
+        </form>
+
+        <p class="registro">¿Ya tenés cuenta? <a href="login.html">Iniciá sesión</a></p>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

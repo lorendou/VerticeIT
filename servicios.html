@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     servicios.html — Servicios de la consultora
+     Los 6 servicios que ofrecemos y los 7 pasos de cómo trabajamos.
+     (El encabezado y el pie son iguales a los de index.html.)
+     ===================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios | Vértice IT S.A.S.</title>
+  <link rel="icon" href="img/logo-vertice.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/vertice.css">
+</head>
+<body>
+
+  <!-- ===== Encabezado ("activo" en Servicios) ===== -->
+  <header class="header">
+    <div class="contenedor">
+      <a href="index.html" class="marca">
+        <img src="img/logo-vertice.svg" alt="Logo de Vértice IT">
+        <b>Vértice <span>IT</span><small>S.A.S.</small></b>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html" class="activo">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Banner de la página ===== -->
+  <section class="banner-pagina">
+    <div class="contenedor">
+      <h1>Servicios</h1>
+      <p>Consultoría IT, desarrollo web, e-commerce, soporte e infraestructura.</p>
+    </div>
+  </section>
+
+  <!-- ===== Lista de servicios: una tarjeta por servicio =====
+       Cada tarjeta tiene ícono, nombre, descripción y una lista <ul>
+       con lo que incluye (el triangulito naranja lo agrega el CSS). -->
+  <section class="seccion">
+    <div class="contenedor grilla-3">
+      <article class="tarjeta">
+        <div class="icono">🧭</div>
+        <h3>Consultoría IT</h3>
+        <p>Analizamos cómo trabaja tu negocio y te recomendamos la tecnología adecuada.</p>
+        <ul><li>Relevamiento de procesos</li><li>Análisis de requisitos</li><li>Plan de proyecto y presupuesto</li></ul>
+      </article>
+      <article class="tarjeta">
+        <div class="icono">💻</div>
+        <h3>Desarrollo web</h3>
+        <p>Sitios institucionales y sistemas web a medida.</p>
+        <ul><li>Diseño adaptable a celular</li><li>HTML5, CSS3, PHP y MySQL</li><li>Formularios y paneles de gestión</li></ul>
+      </article>
+      <article class="tarjeta">
+        <div class="icono">🛒</div>
+        <h3>E-commerce</h3>
+        <p>Tu tienda online lista para vender.</p>
+        <ul><li>Catálogo con categorías y filtros</li><li>Carrito y pagos con Mercado Pago</li><li>Gestión de stock y pedidos</li></ul>
+      </article>
+      <article class="tarjeta">
+        <div class="icono">🎨</div>
+        <h3>Diseño UX/UI</h3>
+        <p>Pantallas claras para que tus clientes encuentren lo que buscan.</p>
+        <ul><li>Identidad visual y logo</li><li>Prototipos de pantallas</li><li>Pruebas con usuarios</li></ul>
+      </article>
+      <article class="tarjeta">
+        <div class="icono">🗄️</div>
+        <h3>Infraestructura</h3>
+        <p>Dejamos tu sistema funcionando en internet.</p>
+        <ul><li>Hosting y dominio</li><li>Bases de datos</li><li>Copias de seguridad</li></ul>
+      </article>
+      <article class="tarjeta">
+        <div class="icono">🛟</div>
+        <h3>Soporte y mantenimiento</h3>
+        <p>Seguimos a tu lado después de la entrega.</p>
+        <ul><li>Corrección de errores</li><li>Actualizaciones de seguridad</li><li>Capacitación del personal</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Cómo trabajamos: los 7 pasos del ciclo del proyecto =====
+       Los números 1 a 7 no están escritos acá: los genera el CSS
+       con un contador (ver ".paso::before" en vertice.css). -->
+  <section class="seccion blanca">
+    <div class="contenedor">
+      <div class="titulo">
+        <div class="linea"></div>
+        <h2>Cómo trabajamos</h2>
+        <p>Acompañamos todo el ciclo del proyecto con metodología ágil (Scrum): entregas cortas para que veas avances cada dos semanas.</p>
+      </div>
+      <div class="proceso">
+        <div class="paso">Relevamiento</div>
+        <div class="paso">Análisis</div>
+        <div class="paso">Diseño</div>
+        <div class="paso">Desarrollo</div>
+        <div class="paso">Pruebas</div>
+        <div class="paso">Puesta en producción</div>
+        <div class="paso">Mantenimiento</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Llamado a la acción ===== -->
+  <section class="cta">
+    <div class="contenedor">
+      <h2>¿Cuál necesitás?</h2>
+      <p>Te armamos una propuesta a medida, sin compromiso.</p>
+      <a href="contacto.html" class="btn">Pedí tu presupuesto</a>
+    </div>
+  </section>
+
+  <!-- ===== Pie (igual en todas las páginas) ===== -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="columnas">
+        <div>
+          <a href="index.html" class="marca"><img src="img/logo-vertice.svg" alt=""><b>Vértice <span>IT</span></b></a>
+          <p>Soluciones web y de comercio electrónico para pymes y emprendedores.</p>
+        </div>
+        <div>
+          <strong>Secciones</strong>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="admin/login.html">Acceso administrador</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Contacto</strong>
+          <ul>
+            <li>Av. Corrientes 1234, piso 5, CABA</li>
+            <li>lorendou08@gmail.com</li>
+            <li>(011) 4000-2020</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© 2026 Vértice IT S.A.S. · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

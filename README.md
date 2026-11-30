@@ -1,33 +1,74 @@
-# Capa3D — Vértice IT S.A.S.
+# Vértice IT S.A.S. — Consultora de tecnología
 
-Tienda online de insumos para personas con una impresora 3D en su casa.
-Proyecto desarrollado por la consultora **Vértice IT S.A.S.**
+Proyecto para la facultad. **Vértice IT S.A.S.** es una consultora IT unipersonal (único socio: Lorenzo Mondo).
+Su cliente (imaginario) es **Capa3D**, una tienda online de insumos para impresión 3D que le encargó su sitio.
 
-Tecnologías: **HTML5, CSS3, MySQL** y PHP (solo para conectar el login con la base de datos). No usa JavaScript.
+Tecnologías: **HTML5, CSS3, PHP y MySQL**. Todo el código está comentado en castellano.
 
-## Archivos
+## Estructura
+
+```
+/                → sitio de la consultora Vértice IT
+├── admin/       → login y panel de administración de la consultora
+├── sql/         → base de datos vertice_db
+└── capa3d/      → proyecto del cliente: tienda Capa3D (con su propia base capa3d_db)
+```
+
+### Sitio de la consultora (raíz)
+
+| Archivo | Qué hace |
+| --- | --- |
+| `index.html` | Inicio: banner, servicios destacados, cifras y proyecto destacado |
+| `nosotros.html` | Quiénes somos, misión, visión, objetivos, valores, equipo y por qué somos una S.A.S. |
+| `servicios.html` | Servicios que ofrecemos y metodología de trabajo (Scrum) |
+| `proyectos.html` | Caso del cliente Capa3D, con links a la tienda funcionando |
+| `contacto.html` | Datos de contacto y formulario (validación HTML5) |
+| `contacto.php` | Valida el formulario y lo guarda en la tabla `consultas` |
+| `conexion.php` | Conexión a la base `vertice_db` |
+| `admin/login.html` + `admin/login.php` | Inicio de sesión del administrador (contraseña con hash) |
+| `admin/panel.php` | Lista las consultas recibidas (protegido por sesión) |
+| `admin/logout.php` | Cierra la sesión |
+| `sql/vertice_db.sql` | Crea la base `vertice_db`: tablas `usuarios` y `consultas` |
+| `css/vertice.css` | Estilos del sitio, adaptable a celular |
+| `img/logo-vertice.svg` | Logo de Vértice IT |
+
+### Proyecto Capa3D (`capa3d/`)
 
 | Archivo | Qué hace |
 | --- | --- |
 | `index.html` | Página principal: banner, beneficios y catálogo por categorías |
-| `login.html` | Formulario de inicio de sesión (validación con HTML5) |
-| `login.php` | Verifica email y contraseña contra la tabla `usuarios` y crea la sesión |
+| `login.html` + `login.php` | Inicio de sesión; redirige según el rol (cliente o admin) |
+| `registro.html` + `registro.php` | Registro de clientes; guarda la contraseña con `password_hash()` |
 | `admin.php` | Panel del administrador: lista los productos de la base de datos |
-| `conexion.php` | Datos de conexión a MySQL |
-| `css/estilos.css` | Estilos y diseño adaptable a celular |
-| `img/logo.svg` | Logo de Capa3D |
+| `logout.php` | Cierra la sesión |
+| `conexion.php` | Conexión a la base `capa3d_db` |
 | `sql/capa3d_db.sql` | Crea la base `capa3d_db` con sus 6 tablas, PK, FK y datos de ejemplo |
+| `css/estilos.css` | Estilos de la tienda |
+| `img/logo.svg` | Logo de Capa3D |
+
+## Seguridad aplicada
+
+- **Contraseñas con hash:** se guardan con `password_hash()` (bcrypt) y se comprueban con `password_verify()`. Nunca se guarda la contraseña real.
+- **Consultas preparadas** (`mysqli_prepare` con `?`): evitan la inyección SQL.
+- **`htmlspecialchars()`** al mostrar datos: evita que se ejecute código guardado en la base (XSS).
+- **Validación doble:** en el navegador (HTML5) y en el servidor (PHP).
+- **Páginas protegidas por sesión:** los paneles redirigen al login si no se inició sesión. `session_regenerate_id()` al iniciar sesión.
 
 ## Cómo probarlo (XAMPP)
 
-1. Copiar la carpeta del proyecto dentro de `C:\xampp\htdocs\capa3d`.
+1. Copiar la carpeta del proyecto dentro de `C:\xampp\htdocs\VerticeIT`.
 2. Iniciar **Apache** y **MySQL** desde el panel de XAMPP.
-3. Entrar a `http://localhost/phpmyadmin` → pestaña **Importar** → elegir `sql/capa3d_db.sql`.
-4. Abrir `http://localhost/capa3d/index.html`.
+3. En `http://localhost/phpmyadmin` → **Importar**, importar los dos archivos:
+   - `sql/vertice_db.sql` (consultora)
+   - `capa3d/sql/capa3d_db.sql` (tienda)
+4. Abrir `http://localhost/VerticeIT/` (consultora) o `http://localhost/VerticeIT/capa3d/` (tienda).
 
-Usuarios de prueba:
+### Usuarios de prueba
 
-- Cliente: `cliente@capa3d.com` / `123456` → vuelve a la tienda.
-- Administrador: `admin@capa3d.com` / `admin123` → entra a `admin.php`.
+| Sitio | Email | Contraseña | Entra a |
+| --- | --- | --- | --- |
+| Consultora (admin) | `lorendou08@gmail.com` | `vertice123` | `admin/panel.php` |
+| Capa3D (cliente) | `cliente@capa3d.com` | `123456` | la tienda, con aviso de bienvenida |
+| Capa3D (admin) | `admin@capa3d.com` | `admin123` | `capa3d/admin.php` |
 
-Si el email o la contraseña son incorrectos, `login.php` redirige a `login.html#error` y el CSS (`:target`) muestra el mensaje de error.
+Los avisos (error, enviado, cuenta creada, bienvenida) se muestran sin JavaScript: el PHP redirige a una dirección que termina en `#aviso` y el CSS lo muestra con el selector `:target`.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112" width="120" height="112">
+  <!-- Isotipo de Vértice IT: un vértice (triángulo) que apunta hacia arriba,
+       formado por 3 capas separadas. Representa el crecimiento y la
+       construcción "capa por capa".
+       Cada <polygon> es una figura definida por sus puntos (x,y).
+       Azul = confianza · Naranja (la punta, "el punto más alto") = innovación. -->
+  <polygon points="23.2,76 96.8,76 112,104 8,104" fill="#1E3A8A"/>  <!-- capa de abajo (trapecio) -->
+  <polygon points="40.5,44 79.5,44 92.5,68 27.5,68" fill="#2563EB"/> <!-- capa del medio (trapecio) -->
+  <polygon points="60,8 75.2,36 44.8,36" fill="#F97316"/>            <!-- punta (triángulo) -->
+</svg>

@@ -1,8 +1,14 @@
 <!DOCTYPE html>
+<!-- =====================================================================
+     login.html — Inicio de sesión de Capa3D
+     El formulario manda el email y la contraseña a login.php, que los
+     verifica contra la tabla "usuarios" de MySQL.
+     Diseño en dos mitades: panel azul con la marca + formulario.
+     ===================================================================== -->
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">                                                    <!-- permite tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- se adapta al celular -->
   <title>Iniciar sesión | Capa3D</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
@@ -11,14 +17,14 @@
 
   <main class="login-pagina">
 
-    <!-- Panel lateral con la marca -->
+    <!-- ===== Panel lateral con la marca ===== -->
     <section class="login-lateral">
       <img src="img/logo.svg" alt="Logo de Capa3D">
       <h1>Bienvenido a Capa3D</h1>
       <p>Ingresá para seguir tus pedidos, guardar tu dirección de envío y comprar más rápido.</p>
     </section>
 
-    <!-- Formulario -->
+    <!-- ===== Formulario ===== -->
     <section class="login-form-zona">
       <div class="login-caja">
         <a href="index.html" class="volver">← Volver a la tienda</a>
@@ -26,11 +32,16 @@
         <h2>Iniciar sesión</h2>
         <p class="sub">Ingresá con tu email y contraseña.</p>
 
-        <!-- Se muestra solo cuando login.php redirige a login.html#error (CSS :target) -->
+        <!-- Avisos ocultos. Se muestran según cómo termine la dirección,
+             gracias al selector :target de CSS (sin JavaScript):
+             login.html#error      → login.php encontró datos incorrectos.
+             login.html#registrado → registro.php creó la cuenta. -->
         <div class="mensaje-error" id="error">Email o contraseña incorrectos.</div>
+        <div class="mensaje-ok" id="registrado">¡Cuenta creada! Ya podés iniciar sesión.</div>
 
-        <!-- Los datos se envían a login.php, que los verifica contra la tabla usuarios de MySQL.
-             required, type="email" y minlength validan los campos sin JavaScript (HTML5). -->
+        <!-- action="login.php" → a qué archivo se mandan los datos.
+             method="post"      → viajan ocultos (no aparecen en la barra de direcciones).
+             Validación con HTML5: required, type="email" y minlength. -->
         <form action="login.php" method="post">
           <div class="campo">
             <label for="email">Email</label>
@@ -39,6 +50,7 @@
 
           <div class="campo">
             <label for="password">Contraseña</label>
+            <!-- type="password": muestra puntitos en lugar de las letras -->
             <input type="password" id="password" name="password" placeholder="••••••••" minlength="6" required>
           </div>
 
@@ -50,8 +62,10 @@
           <button type="submit" class="btn btn-primario">Ingresar</button>
         </form>
 
-        <p class="registro">¿No tenés cuenta? <a href="#">Registrate</a></p>
+        <!-- Link a la página de registro para crear una cuenta nueva -->
+        <p class="registro">¿No tenés cuenta? <a href="registro.html">Registrate</a></p>
 
+        <!-- Usuarios de prueba para la demostración -->
         <div class="demo">
           <strong>Usuarios de prueba:</strong><br>
           Cliente: cliente@capa3d.com / 123456<br>

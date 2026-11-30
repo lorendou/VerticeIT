@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     contacto.html — Contacto
+     Datos de la consultora y un formulario. Al enviarlo, los datos van a
+     contacto.php, que los guarda en la tabla "consultas" de la base
+     vertice_db. Después se pueden ver en el panel de administración.
+     (El encabezado y el pie son iguales a los de index.html.)
+     ===================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Vértice IT S.A.S.</title>
+  <link rel="icon" href="img/logo-vertice.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/vertice.css">
+</head>
+<body>
+
+  <!-- ===== Encabezado ("activo" en Contacto) ===== -->
+  <header class="header">
+    <div class="contenedor">
+      <a href="index.html" class="marca">
+        <img src="img/logo-vertice.svg" alt="Logo de Vértice IT">
+        <b>Vértice <span>IT</span><small>S.A.S.</small></b>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="contacto.html" class="activo">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Banner de la página ===== -->
+  <section class="banner-pagina">
+    <div class="contenedor">
+      <h1>Contacto</h1>
+      <p>Contanos tu idea y te respondemos con una propuesta en 48 horas.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor grilla-2">
+
+      <!-- ===== Columna izquierda: datos de contacto ===== -->
+      <div>
+        <h2 style="margin-bottom:20px;">Hablemos</h2>
+        <ul class="contacto-datos">
+          <li><span class="icono">📍</span><div><strong>Oficina</strong><span>Av. Corrientes 1234, piso 5, Ciudad Autónoma de Buenos Aires</span></div></li>
+          <li><span class="icono">✉️</span><div><strong>Email</strong><span>lorendou08@gmail.com</span></div></li>
+          <li><span class="icono">📞</span><div><strong>Teléfono</strong><span>(011) 4000-2020</span></div></li>
+          <li><span class="icono">🕘</span><div><strong>Horario</strong><span>Lunes a viernes de 9 a 18 h · Atención remota a todo el país</span></div></li>
+        </ul>
+      </div>
+
+      <!-- ===== Columna derecha: formulario =====
+           action="contacto.php" → los datos se mandan a ese archivo, que los guarda en MySQL.
+           method="post"         → los datos viajan ocultos, no en la barra de direcciones.
+           Validación con HTML5 (sin JavaScript): required = obligatorio,
+           type="email" = formato de email, minlength = largo mínimo.
+           contacto.php vuelve a validar todo del lado del servidor. -->
+      <form class="tarjeta" action="contacto.php" method="post">
+
+        <!-- Avisos ocultos. Se muestran según cómo termine la dirección:
+             contacto.html#enviado → se guardó bien.
+             contacto.html#error   → faltaba algún dato o estaba mal.
+             Lo hace el selector :target de CSS (ver sección 14 de vertice.css). -->
+        <div class="aviso aviso-ok" id="enviado">¡Gracias! Tu consulta se envió correctamente. Te respondemos en 48 horas.</div>
+        <div class="aviso aviso-error" id="error">Revisá los datos: completá todos los campos con un email válido y un mensaje de al menos 10 caracteres.</div>
+
+        <div class="campo">
+          <label for="nombre">Nombre y apellido</label> <!-- "for" une la etiqueta con el campo de igual id -->
+          <input type="text" id="nombre" name="nombre" placeholder="Ej.: María López" maxlength="100" required> <!-- "name" es el nombre con el que llega a PHP -->
+        </div>
+        <div class="campo">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" maxlength="100" required>
+        </div>
+        <div class="campo">
+          <label for="servicio">Servicio que te interesa</label>
+          <!-- <select> = lista desplegable. Las opciones son las mismas que acepta contacto.php -->
+          <select id="servicio" name="servicio">
+            <option>Consultoría IT</option>
+            <option>Desarrollo web</option>
+            <option>E-commerce</option>
+            <option>Diseño UX/UI</option>
+            <option>Infraestructura</option>
+            <option>Soporte y mantenimiento</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensaje">Contanos tu proyecto</label>
+          <textarea id="mensaje" name="mensaje" required minlength="10"></textarea> <!-- <textarea> = cuadro de texto de varias líneas -->
+        </div>
+        <button type="submit" class="btn btn-naranja" style="width:100%;">Enviar consulta</button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ===== Pie (igual en todas las páginas) ===== -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="columnas">
+        <div>
+          <a href="index.html" class="marca"><img src="img/logo-vertice.svg" alt=""><b>Vértice <span>IT</span></b></a>
+          <p>Soluciones web y de comercio electrónico para pymes y emprendedores.</p>
+        </div>
+        <div>
+          <strong>Secciones</strong>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="admin/login.html">Acceso administrador</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Contacto</strong>
+          <ul>
+            <li>Av. Corrientes 1234, piso 5, CABA</li>
+            <li>lorendou08@gmail.com</li>
+            <li>(011) 4000-2020</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© 2026 Vértice IT S.A.S. · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

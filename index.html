@@ -1,237 +1,152 @@
 <!DOCTYPE html>
-<html lang="es">
+<!-- =====================================================================
+     index.html — Página de inicio del sitio de Vértice IT S.A.S.
+     Presenta la consultora: qué hace, algunas cifras, el proyecto
+     destacado (Capa3D, nuestro cliente) y un botón para contactarnos.
+     ===================================================================== -->
+<html lang="es"> <!-- lang="es": el contenido está en español (ayuda a buscadores y lectores de pantalla) -->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Capa3D | Insumos para tu impresora 3D</title>
-  <meta name="description" content="Filamentos, resinas, repuestos y upgrades para makers con impresora 3D en casa.">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css">
+  <!-- ===== Datos de la página: no se ven, los usa el navegador ===== -->
+  <meta charset="UTF-8">                                                    <!-- permite tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- se adapta al ancho del celular -->
+  <title>Vértice IT S.A.S. | Consultora de tecnología</title>                <!-- texto de la pestaña -->
+  <meta name="description" content="Consultora IT: desarrollo web, e-commerce, soporte e infraestructura para pymes y emprendedores."> <!-- resumen para Google -->
+  <link rel="icon" href="img/logo-vertice.svg" type="image/svg+xml">        <!-- ícono de la pestaña -->
+  <link rel="stylesheet" href="css/vertice.css">                            <!-- conecta la hoja de estilos -->
 </head>
 <body>
 
-  <!-- ===== Encabezado ===== -->
+  <!-- ===== Encabezado =====
+       Se repite igual en todas las páginas. Tiene el logo (que lleva al
+       inicio) y el menú. La clase "activo" marca la página actual. -->
   <header class="header">
     <div class="contenedor">
       <a href="index.html" class="marca">
-        <img src="img/logo.svg" alt="Logo de Capa3D">
-        <b>Capa<span>3D</span></b>
+        <img src="img/logo-vertice.svg" alt="Logo de Vértice IT"> <!-- alt: texto si la imagen no carga -->
+        <b>Vértice <span>IT</span><small>S.A.S.</small></b>
       </a>
-
-      <nav class="nav">
-        <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#beneficios">Por qué elegirnos</a>
-        <a href="#contacto">Contacto</a>
+      <nav class="nav"> <!-- <nav> indica que es el menú de navegación -->
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="contacto.html">Contacto</a>
       </nav>
-
-      <div class="acciones">
-        <a href="login.html" class="carrito-btn" title="Ver carrito">🛒</a>
-        <a href="login.html" class="btn btn-primario">Iniciar sesión</a>
-      </div>
     </div>
   </header>
 
-  <!-- ===== Banner principal ===== -->
-  <section class="hero" id="inicio">
+  <!-- ===== Banner principal (hero) =====
+       Lo primero que se ve: el eslogan de la empresa y dos botones. -->
+  <section class="hero">
     <div class="contenedor">
       <div>
-        <h1>Todo para tu impresora 3D, capa por capa.</h1>
-        <p>Filamentos, resinas, repuestos y upgrades seleccionados para makers que imprimen en casa. Envíos a todo el país.</p>
+        <span class="etiqueta">Consultora de tecnología</span>
+        <h1>Llevamos tu idea al <span>punto más alto</span></h1> <!-- el <span> pinta esa parte de naranja -->
+        <p>Diseño, desarrollo e implementación de soluciones web y de comercio electrónico para pymes y emprendedores de todo el país.</p>
         <div class="botones">
-          <a href="#catalogo" class="btn btn-naranja">Ver catálogo</a>
-          <a href="login.html" class="btn btn-borde">Crear cuenta</a>
+          <a href="contacto.html" class="btn btn-naranja">Pedí tu presupuesto</a>
+          <a href="proyectos.html" class="btn btn-borde">Ver proyectos</a>
         </div>
       </div>
-      <img src="img/logo.svg" alt="Capas de impresión 3D">
+      <img src="img/logo-vertice.svg" alt="Vértice formado por capas">
     </div>
   </section>
 
-  <!-- ===== Beneficios ===== -->
-  <section class="beneficios" id="beneficios">
+  <!-- ===== Qué hacemos: resumen de los servicios principales ===== -->
+  <section class="seccion">
     <div class="contenedor">
-      <div class="beneficio"><div class="icono">🚚</div><h3>Envíos a todo el país</h3><p>Seguimiento online de tu pedido.</p></div>
-      <div class="beneficio"><div class="icono">🧪</div><h3>Ficha técnica</h3><p>Temperatura, diámetro y compatibilidad.</p></div>
-      <div class="beneficio"><div class="icono">💳</div><h3>Pago seguro</h3><p>Con Mercado Pago, en cuotas.</p></div>
-      <div class="beneficio"><div class="icono">🛠️</div><h3>Asesoramiento</h3><p>Te ayudamos a elegir el repuesto correcto.</p></div>
+      <div class="titulo">
+        <div class="linea"></div> <!-- rayita naranja decorativa -->
+        <h2>Qué hacemos</h2>
+        <p>Acompañamos a cada cliente desde la primera idea hasta que su sistema está funcionando.</p>
+      </div>
+      <!-- Grilla de 3 tarjetas (en el celular se ponen una abajo de otra) -->
+      <div class="grilla-3">
+        <article class="tarjeta">
+          <div class="icono">💻</div>
+          <h3>Desarrollo web</h3>
+          <p>Sitios institucionales rápidos, seguros y adaptables a celulares, tablets y computadoras.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono">🛒</div>
+          <h3>E-commerce</h3>
+          <p>Tiendas online con catálogo, carrito, pagos con Mercado Pago y panel de administración.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono">🛡️</div>
+          <h3>Soporte e infraestructura</h3>
+          <p>Hosting, bases de datos, copias de seguridad y mantenimiento después de la entrega.</p>
+        </article>
+      </div>
+      <p style="text-align:center; margin-top:28px;"><a href="servicios.html" class="btn btn-azul">Ver todos los servicios</a></p>
     </div>
   </section>
 
-  <!-- ===== Catálogo ===== -->
-  <section class="seccion" id="catalogo">
-    <div class="contenedor">
-      <h2>Catálogo</h2>
-      <p class="sub">Elegí una categoría para ir directo a sus productos.</p>
-
-      <!-- Accesos a cada categoría (enlaces internos, sin JavaScript) -->
-      <nav class="filtros">
-        <a class="filtro" href="#filamentos">Filamentos</a>
-        <a class="filtro" href="#resinas">Resinas</a>
-        <a class="filtro" href="#repuestos">Repuestos</a>
-        <a class="filtro" href="#herramientas">Herramientas</a>
-        <a class="filtro" href="#upgrades">Upgrades</a>
-      </nav>
-
-      <!-- ---------- Filamentos ---------- -->
-      <h3 class="titulo-categoria" id="filamentos">Filamentos</h3>
-      <div class="grilla">
-        <article class="producto">
-          <div class="foto">🧵</div>
-          <div class="info">
-            <span class="categoria">Filamentos</span>
-            <h4>Filamento PLA 1 kg</h4>
-            <p class="detalle">1,75 mm · Impresión a 190–220 °C. Ideal para empezar.</p>
-            <span class="stock">Stock: 40 u.</span>
-            <div class="pie"><span class="precio">$ 18.500</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-        <article class="producto">
-          <div class="foto">🧵</div>
-          <div class="info">
-            <span class="categoria">Filamentos</span>
-            <h4>Filamento PETG 1 kg</h4>
-            <p class="detalle">1,75 mm · Resistente y apto para piezas funcionales.</p>
-            <span class="stock">Stock: 25 u.</span>
-            <div class="pie"><span class="precio">$ 21.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-        <article class="producto">
-          <div class="foto">🧵</div>
-          <div class="info">
-            <span class="categoria">Filamentos</span>
-            <h4>Filamento TPU flexible 500 g</h4>
-            <p class="detalle">1,75 mm · Shore 95A, para fundas y juntas.</p>
-            <span class="stock">Stock: 12 u.</span>
-            <div class="pie"><span class="precio">$ 19.800</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ---------- Resinas ---------- -->
-      <h3 class="titulo-categoria" id="resinas">Resinas</h3>
-      <div class="grilla">
-        <article class="producto">
-          <div class="foto">🧪</div>
-          <div class="info">
-            <span class="categoria">Resinas</span>
-            <h4>Resina estándar gris 1 L</h4>
-            <p class="detalle">Para impresoras SLA/MSLA de 405 nm.</p>
-            <span class="stock">Stock: 15 u.</span>
-            <div class="pie"><span class="precio">$ 32.000</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-        <article class="producto">
-          <div class="foto">🧪</div>
-          <div class="info">
-            <span class="categoria">Resinas</span>
-            <h4>Resina lavable en agua 1 L</h4>
-            <p class="detalle">Sin alcohol isopropílico para el lavado.</p>
-            <span class="stock">Sin stock</span>
-            <div class="pie"><span class="precio">$ 36.500</span><span class="btn btn-deshabilitado">Sin stock</span></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ---------- Repuestos ---------- -->
-      <h3 class="titulo-categoria" id="repuestos">Repuestos</h3>
-      <div class="grilla">
-        <article class="producto">
-          <div class="foto">🔩</div>
-          <div class="info">
-            <span class="categoria">Repuestos</span>
-            <h4>Kit 10 boquillas 0,4 mm</h4>
-            <p class="detalle">Compatibles con Ender 3, CR-10 y similares (MK8).</p>
-            <span class="stock">Stock: 60 u.</span>
-            <div class="pie"><span class="precio">$ 7.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-        <article class="producto">
-          <div class="foto">🟫</div>
-          <div class="info">
-            <span class="categoria">Repuestos</span>
-            <h4>Cama PEI magnética 235×235</h4>
-            <p class="detalle">Las piezas se despegan doblando la chapa.</p>
-            <span class="stock">Stock: 18 u.</span>
-            <div class="pie"><span class="precio">$ 24.500</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ---------- Herramientas ---------- -->
-      <h3 class="titulo-categoria" id="herramientas">Herramientas</h3>
-      <div class="grilla">
-        <article class="producto">
-          <div class="foto">🧰</div>
-          <div class="info">
-            <span class="categoria">Herramientas</span>
-            <h4>Espátula + kit de limpieza</h4>
-            <p class="detalle">Espátula, agujas de limpieza y pinza.</p>
-            <span class="stock">Stock: 35 u.</span>
-            <div class="pie"><span class="precio">$ 9.800</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-        <article class="producto">
-          <div class="foto">♨️</div>
-          <div class="info">
-            <span class="categoria">Herramientas</span>
-            <h4>Secador de filamento</h4>
-            <p class="detalle">Mantiene el filamento seco mientras imprimís.</p>
-            <span class="stock">Stock: 7 u.</span>
-            <div class="pie"><span class="precio">$ 54.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ---------- Upgrades ---------- -->
-      <h3 class="titulo-categoria" id="upgrades">Upgrades</h3>
-      <div class="grilla">
-        <article class="producto">
-          <div class="foto">⚙️</div>
-          <div class="info">
-            <span class="categoria">Upgrades</span>
-            <h4>Extrusor directo de aluminio</h4>
-            <p class="detalle">Mejora la impresión de flexibles. Ender 3 / CR-10.</p>
-            <span class="stock">Stock: 9 u.</span>
-            <div class="pie"><span class="precio">$ 38.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-        <article class="producto">
-          <div class="foto">📡</div>
-          <div class="info">
-            <span class="categoria">Upgrades</span>
-            <h4>Sensor de nivelación automática</h4>
-            <p class="detalle">Nivelación de cama automática tipo BLTouch.</p>
-            <span class="stock">Stock: 11 u.</span>
-            <div class="pie"><span class="precio">$ 45.500</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-        <article class="producto">
-          <div class="foto">🌀</div>
-          <div class="info">
-            <span class="categoria">Upgrades</span>
-            <h4>Ventiladores silenciosos x2</h4>
-            <p class="detalle">24 V, 40×40 mm. Menos ruido en tu casa.</p>
-            <span class="stock">Stock: 22 u.</span>
-            <div class="pie"><span class="precio">$ 12.300</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
-          </div>
-        </article>
-      </div>
+  <!-- ===== Cifras: datos rápidos de la consultora ===== -->
+  <section class="seccion blanca">
+    <div class="contenedor cifras">
+      <div class="cifra"><strong>7</strong><span>etapas: de la idea al mantenimiento</span></div>
+      <div class="cifra"><strong>2</strong><span>semanas por entrega (Scrum)</span></div>
+      <div class="cifra"><strong>100%</strong><span>sitios adaptables a celular</span></div>
+      <div class="cifra"><strong>10</strong><span>e-commerce como meta a 2 años</span></div>
     </div>
   </section>
 
-  <!-- ===== Pie ===== -->
-  <footer class="footer" id="contacto">
-    <div class="contenedor">
+  <!-- ===== Proyecto destacado: Capa3D (cliente) ===== -->
+  <section class="seccion">
+    <div class="contenedor bloque">
       <div>
-        <strong>Capa3D</strong><br>
-        Insumos para impresión 3D hogareña.<br>
-        contacto@capa3d.com.ar · (011) 4000-3030
+        <span class="cliente">Proyecto destacado</span>
+        <h2>Capa3D: tienda online de insumos para impresión 3D</h2>
+        <p>Nuestro cliente necesitaba vender filamentos, resinas, repuestos y upgrades a makers que imprimen en su casa. Desarrollamos un catálogo especializado con información técnica de cada producto, registro e inicio de sesión de clientes y un panel para el administrador.</p>
+        <a href="proyectos.html" class="btn btn-azul">Ver el caso completo</a>
       </div>
-      <div>
-        Sitio desarrollado por <strong>Vértice IT S.A.S.</strong><br>
-        Av. Corrientes 1234, piso 5, CABA<br>
-        © 2026 Todos los derechos reservados.
+      <div class="caja-visual">
+        <!-- El logo se toma de la carpeta del proyecto del cliente (capa3d/) -->
+        <img src="capa3d/img/logo.svg" alt="Logo de Capa3D">
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Llamado a la acción: invita a escribirnos ===== -->
+  <section class="cta">
+    <div class="contenedor">
+      <h2>¿Tenés un proyecto en mente?</h2>
+      <p>Contanos tu idea y te respondemos con una propuesta en 48 horas.</p>
+      <a href="contacto.html" class="btn">Escribinos</a>
+    </div>
+  </section>
+
+  <!-- ===== Pie de página =====
+       Se repite igual en todas las páginas: marca, links y datos de contacto.
+       "Acceso" lleva al login del panel de administración. -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="columnas">
+        <div>
+          <a href="index.html" class="marca"><img src="img/logo-vertice.svg" alt=""><b>Vértice <span>IT</span></b></a>
+          <p>Soluciones web y de comercio electrónico para pymes y emprendedores.</p>
+        </div>
+        <div>
+          <strong>Secciones</strong>
+          <ul>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="admin/login.html">Acceso administrador</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Contacto</strong>
+          <ul>
+            <li>Av. Corrientes 1234, piso 5, CABA</li>
+            <li>lorendou08@gmail.com</li>
+            <li>(011) 4000-2020</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© 2026 Vértice IT S.A.S. · Todos los derechos reservados.</p>
     </div>
   </footer>
 

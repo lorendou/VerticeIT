@@ -1,6 +1,16 @@
-/* ===== Capa3D - Hoja de estilos =====
-   Desarrollado por Vértice IT S.A.S. */
+/* =====================================================================
+   estilos.css — Hoja de estilos de la tienda Capa3D
+   Desarrollado por Vértice IT S.A.S. para su cliente Capa3D.
 
+   La usan todas las páginas de la tienda (index, login, registro, admin).
+   Orden: variables → generales → encabezado → botones → banner →
+   beneficios → catálogo → tabla admin → pie → login/registro →
+   avisos → adaptable a celular.
+   ===================================================================== */
+
+/* ---------- Variables de color ----------
+   Se definen una vez y se usan con var(--nombre). Cambiando un valor
+   acá, cambia en toda la tienda. */
 :root {
   --azul: #1E3A8A;
   --azul-claro: #2563EB;
@@ -12,6 +22,9 @@
   --blanco: #FFFFFF;
 }
 
+/* ---------- Reglas generales ---------- */
+
+/* Saca los márgenes por defecto del navegador; el ancho incluye relleno y borde. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -21,28 +34,32 @@ body {
   line-height: 1.5;
 }
 
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }  /* links sin subrayado y del color del texto */
+img { max-width: 100%; display: block; }      /* las imágenes no se salen de su caja */
 
+/* Contenedor centrado de máximo 1100px, con 16px de margen en pantallas chicas. */
 .contenedor { width: min(1100px, 100% - 32px); margin: 0 auto; }
 
 /* ---------- Encabezado ---------- */
+
+/* sticky: el encabezado queda fijo arriba al hacer scroll. */
 .header {
   background: var(--blanco);
   border-bottom: 1px solid var(--borde);
   position: sticky; top: 0; z-index: 10;
 }
+/* Flexbox: logo a la izquierda, menú en el medio, botones a la derecha. */
 .header .contenedor {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; padding: 12px 0;
 }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.4rem; color: var(--azul); }
 .marca img { width: 44px; }
-.marca span { color: var(--naranja); }
+.marca span { color: var(--naranja); }   /* el "3D" en naranja */
 
 .nav { display: flex; gap: 20px; align-items: center; }
 .nav a { color: var(--gris); font-weight: 500; }
-.nav a:hover { color: var(--azul); }
+.nav a:hover { color: var(--azul); }     /* :hover = cuando pasa el mouse */
 
 .acciones { display: flex; gap: 10px; align-items: center; }
 .carrito-btn {
@@ -50,9 +67,11 @@ img { max-width: 100%; display: block; }
   border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 1rem;
 }
 
+/* ---------- Botones ---------- */
 .btn {
   display: inline-block; border: none; cursor: pointer; border-radius: 8px;
-  padding: 10px 18px; font-weight: 600; font-size: .95rem; transition: .2s;
+  padding: 10px 18px; font-weight: 600; font-size: .95rem;
+  transition: .2s;   /* el cambio de color al pasar el mouse es suave */
 }
 .btn-primario { background: var(--azul); color: #fff; }
 .btn-primario:hover { background: var(--azul-claro); }
@@ -60,18 +79,20 @@ img { max-width: 100%; display: block; }
 .btn-naranja:hover { filter: brightness(1.08); }
 .btn-borde { background: transparent; border: 2px solid #fff; color: #fff; }
 
-/* ---------- Hero ---------- */
+/* ---------- Banner principal (hero) ---------- */
 .hero {
-  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);  /* degradado azul */
   color: #fff; padding: 72px 0;
 }
+/* Grid de dos columnas: texto e imagen. */
 .hero .contenedor { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+/* clamp(mín, ideal, máx): el título crece con la pantalla, con límites. */
 .hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 16px; }
 .hero p { font-size: 1.1rem; opacity: .9; margin-bottom: 24px; }
 .hero .botones { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero img { width: 100%; max-width: 320px; margin: 0 auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,.25)); }
 
-/* ---------- Beneficios ---------- */
+/* ---------- Beneficios (4 cajitas debajo del banner) ---------- */
 .beneficios { padding: 40px 0; }
 .beneficios .contenedor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .beneficio { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 20px; text-align: center; }
@@ -84,20 +105,24 @@ img { max-width: 100%; display: block; }
 .seccion h2 { font-size: 1.7rem; margin-bottom: 6px; }
 .seccion .sub { color: var(--gris); margin-bottom: 20px; }
 
+/* Botones redondeados de categoría (son enlaces internos #filamentos, etc.). */
 .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
 .filtro {
   border: 1px solid var(--borde); background: var(--blanco); padding: 7px 14px;
   border-radius: 999px; cursor: pointer; font-size: .9rem;
 }
 .filtro:hover { background: var(--azul); color: #fff; border-color: var(--azul); }
+/* padding-top + margin-top negativo: al saltar a una categoría, el título
+   no queda tapado por el encabezado fijo. */
 .titulo-categoria { font-size: 1.25rem; color: var(--azul); margin: 28px 0 14px; padding-top: 72px; margin-top: -48px; }
 
+/* auto-fill + minmax: entran tantas tarjetas por fila como quepan (mínimo 230px cada una). */
 .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
 .producto {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px;
   overflow: hidden; display: flex; flex-direction: column; transition: .2s;
 }
-.producto:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+.producto:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }  /* sube un poco al pasar el mouse */
 .producto .foto {
   height: 150px; display: grid; place-items: center; font-size: 3.5rem;
   background: linear-gradient(135deg, #EFF6FF, #FFF7ED);
@@ -109,19 +134,20 @@ img { max-width: 100%; display: block; }
 .producto .pie { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
 .producto .precio { font-size: 1.15rem; font-weight: 700; color: var(--azul); }
 .producto .stock { font-size: .78rem; color: var(--gris); }
-.btn-deshabilitado { background: #CBD5E1; color: #fff; cursor: not-allowed; }
+.btn-deshabilitado { background: #CBD5E1; color: #fff; cursor: not-allowed; }  /* botón gris de "Sin stock" */
 
 /* ---------- Tabla del panel admin ---------- */
 .tabla { width: 100%; border-collapse: collapse; background: var(--blanco); }
 .tabla th, .tabla td { padding: 10px 14px; border-bottom: 1px solid var(--borde); text-align: left; }
 .tabla th { background: var(--azul); color: #fff; }
 
-/* ---------- Footer ---------- */
+/* ---------- Pie de página ---------- */
 .footer { background: var(--texto); color: #CBD5E1; padding: 32px 0; font-size: .9rem; }
 .footer .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .footer strong { color: #fff; }
 
-/* ---------- Login ---------- */
+/* ---------- Login y registro ----------
+   Pantalla partida en dos: panel azul a la izquierda, formulario a la derecha. */
 .login-pagina {
   min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
 }
@@ -143,21 +169,37 @@ img { max-width: 100%; display: block; }
 .campo input {
   width: 100%; padding: 11px 14px; border: 1px solid var(--borde); border-radius: 8px; font-size: 1rem;
 }
-.campo input:focus { outline: 2px solid var(--azul-claro); border-color: transparent; }
+.campo input:focus { outline: 2px solid var(--azul-claro); border-color: transparent; }  /* resalta el campo activo */
+/* :invalid = el dato no cumple la regla (ej.: email mal escrito) → borde rojo.
+   :not(:placeholder-shown) = solo si la persona ya escribió algo. */
+.campo input:invalid:not(:placeholder-shown) { border-color: #DC2626; }
 
 .opciones { display: flex; justify-content: space-between; align-items: center; font-size: .88rem; margin-bottom: 20px; }
 .opciones a { color: var(--azul-claro); }
 .login-caja .btn { width: 100%; padding: 12px; font-size: 1rem; }
-.campo input:invalid:not(:placeholder-shown) { border-color: #DC2626; }
-/* Mensaje de error: oculto, se muestra cuando la URL termina en #error */
-.mensaje-error { display: none; padding: 10px 14px; border-radius: 8px; font-size: .9rem; margin-bottom: 16px; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
-.mensaje-error:target { display: block; }
 .registro { text-align: center; margin-top: 20px; font-size: .9rem; color: var(--gris); }
 .registro a { color: var(--azul-claro); font-weight: 600; }
 .volver { display: inline-block; margin-bottom: 24px; color: var(--gris); font-size: .9rem; }
 .demo { margin-top: 24px; padding: 12px; background: #FFF7ED; border: 1px dashed var(--naranja); border-radius: 8px; font-size: .82rem; color: #9A3412; }
 
-/* ---------- Responsive ---------- */
+/* ---------- Avisos sin JavaScript ----------
+   Están ocultos (display: none). Cuando la dirección termina en "#id"
+   (por ejemplo login.html#error), ese elemento es el ":target" y se muestra.
+   Los PHP redirigen agregando ese "#" al final de la dirección. */
+.mensaje-error, .mensaje-ok { display: none; padding: 10px 14px; border-radius: 8px; font-size: .9rem; margin-bottom: 16px; }
+.mensaje-error { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+.mensaje-ok    { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+.mensaje-error a { font-weight: 700; text-decoration: underline; }
+.mensaje-error:target, .mensaje-ok:target { display: block; }
+
+/* Franja verde de bienvenida arriba de la tienda (index.html#bienvenido). */
+.bienvenida { display: none; background: #16A34A; color: #fff; padding: 10px 0; font-size: .92rem; text-align: center; }
+.bienvenida a { font-weight: 700; text-decoration: underline; }
+.bienvenida:target { display: block; }
+
+/* ---------- Adaptable a celular (pantallas de hasta 820px) ----------
+   @media cambia el diseño cuando la pantalla es angosta: se oculta el
+   menú, el banner y el login pasan a una columna, etc. */
 @media (max-width: 820px) {
   .nav { display: none; }
   .hero .contenedor { grid-template-columns: 1fr; text-align: center; }

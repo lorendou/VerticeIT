@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ===== Datos de la página (no se ven, los usa el navegador) ===== -->
+  <meta charset="UTF-8">                                                    <!-- permite tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- se adapta al ancho del celular -->
+  <title>Acceso al panel | Vértice IT S.A.S.</title>                        <!-- texto de la pestaña -->
+  <link rel="icon" href="../img/logo-vertice.svg" type="image/svg+xml">     <!-- ícono de la pestaña -->
+  <!-- "../" = subir una carpeta: esta página está dentro de admin/ y los estilos en css/ -->
+  <link rel="stylesheet" href="../css/vertice.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       Pantalla de inicio de sesión del panel de la consultora.
+       Solo entra el administrador (usuario guardado en la tabla "usuarios").
+       ===================================================================== -->
+  <main class="acceso">
+    <div class="tarjeta acceso-caja">
+
+      <!-- Logo y nombre, enlazados al inicio del sitio -->
+      <a href="../index.html" class="marca acceso-marca">
+        <img src="../img/logo-vertice.svg" alt="Logo de Vértice IT">
+        <b>Vértice <span>IT</span></b>
+      </a>
+
+      <h1>Panel de administración</h1>
+      <p class="acceso-sub">Ingresá para ver las consultas que llegan desde el sitio.</p>
+
+      <!-- Aviso de error: está oculto con CSS y solo aparece cuando la
+           dirección termina en "#error" (lo hace login.php si los datos
+           están mal). Se logra con el selector :target de CSS, sin JavaScript. -->
+      <div class="aviso aviso-error" id="error">Email o contraseña incorrectos.</div>
+
+      <!-- Formulario.
+           action="login.php"  → a qué archivo se mandan los datos.
+           method="post"       → los datos viajan ocultos, no en la barra de direcciones
+                                 (importante porque hay una contraseña). -->
+      <form action="login.php" method="post">
+
+        <div class="campo">
+          <label for="email">Email</label>
+          <!-- type="email" obliga a que tenga formato de email; required = obligatorio -->
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <!-- type="password" muestra puntitos en vez de letras; minlength = mínimo 6 caracteres -->
+          <input type="password" id="password" name="password" placeholder="••••••••" minlength="6" required>
+        </div>
+
+        <button type="submit" class="btn btn-azul" style="width:100%;">Ingresar</button>
+      </form>
+
+      <a href="../index.html" class="acceso-volver">← Volver al sitio</a>
+
+      <!-- Datos de prueba para la demostración (en un sitio real no irían) -->
+      <div class="demo">
+        <strong>Usuario de prueba:</strong><br>
+        lorendou08@gmail.com / vertice123
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120">
-  <!-- Isotipo Capa3D: capas apiladas como una impresión 3D -->
+  <!-- Isotipo de Capa3D: 5 capas apiladas como una impresión 3D.
+       Cada <rect> es un rectángulo: x,y = posición; width,height = tamaño;
+       rx = esquinas redondeadas; fill = color. De abajo (azul oscuro) hacia
+       arriba se van achicando y aclarando, y la punta es naranja. -->
   <rect x="10" y="96" width="160" height="16" rx="4" fill="#1E3A8A"/>
   <rect x="26" y="76" width="128" height="16" rx="4" fill="#1E40AF"/>
   <rect x="42" y="56" width="96" height="16" rx="4" fill="#2563EB"/>
