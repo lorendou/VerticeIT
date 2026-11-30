@@ -165,8 +165,8 @@ function e($texto) { return htmlspecialchars($texto ?? "", ENT_QUOTES, "UTF-8");
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $editar ? "Editar producto" : "Nuevo producto" ?> | Capa3D</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css">
-  <script src="js/capa3d.js" defer></script>  <!-- parte 8: vista previa en vivo -->
+  <link rel="stylesheet" href="css/estilos.css?v=<?= filemtime(__DIR__ . "/css/estilos.css") ?>">
+  <script src="js/capa3d.js?v=<?= filemtime(__DIR__ . "/js/capa3d.js") ?>" defer></script>  <!-- parte 8: vista previa en vivo -->
 </head>
 <body>
 

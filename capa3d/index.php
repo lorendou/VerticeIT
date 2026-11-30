@@ -67,8 +67,10 @@ function e($texto) {
   <title>Capa3D | Insumos para tu impresora 3D</title>                     <!-- texto de la pestaña -->
   <meta name="description" content="Filamentos, resinas, repuestos y upgrades para makers con impresora 3D en casa."> <!-- resumen para Google -->
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">               <!-- ícono de la pestaña -->
-  <link rel="stylesheet" href="css/estilos.css">                           <!-- hoja de estilos -->
-  <script src="js/capa3d.js" defer></script>  <!-- interacciones con JavaScript -->
+  <!-- "?v=" + fecha de modificación del archivo (filemtime): cuando el CSS o el JS cambian,
+       la dirección cambia y el navegador baja la versión nueva en vez de usar la guardada en caché. -->
+  <link rel="stylesheet" href="css/estilos.css?v=<?= filemtime(__DIR__ . "/css/estilos.css") ?>">                           <!-- hoja de estilos -->
+  <script src="js/capa3d.js?v=<?= filemtime(__DIR__ . "/js/capa3d.js") ?>" defer></script>  <!-- interacciones con JavaScript -->
 </head>
 <body>
 
