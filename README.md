@@ -45,13 +45,14 @@ El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encim
 
 | Archivo | Qué hace |
 | --- | --- |
-| `index.html` | Página principal: banner, beneficios y catálogo por categorías |
+| `index.php` | Tienda: arma el catálogo con los productos de la base y muestra "Hola, nombre" y el contador del carrito si se inició sesión |
+| `carrito.php` | Carrito guardado en la sesión (agregar, sumar, restar, quitar, vaciar) y confirmación del pedido en las tablas `pedidos` y `detalle_pedido` |
 | `login.html` + `login.php` | Inicio de sesión; redirige según el rol (cliente o admin) |
 | `registro.html` + `registro.php` | Registro de clientes; guarda la contraseña con `password_hash()` |
 | `admin.php` | Panel del administrador: lista los productos de la base de datos |
 | `logout.php` | Cierra la sesión |
 | `conexion.php` | Conexión a la base `capa3d_db` |
-| `sql/capa3d_db.sql` | Crea la base `capa3d_db` con sus 6 tablas, PK, FK y datos de ejemplo |
+| `sql/capa3d_db.sql` | Crea la base `capa3d_db` con sus 6 tablas, PK, FK y datos de ejemplo (12 productos, 2 usuarios) |
 | `css/estilos.css` | Estilos de la tienda |
 | `img/logo.svg` | Logo de Capa3D |
 

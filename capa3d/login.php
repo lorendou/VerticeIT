@@ -52,6 +52,6 @@ $_SESSION["rol"]        = $fila["rol"];
 if ($fila["rol"] === "admin") {
     header("Location: admin.php");               // el administrador va al panel
 } else {
-    header("Location: index.html#bienvenido");   // el cliente vuelve a la tienda con aviso de bienvenida
+    header("Location: index.php#bienvenido");   // el cliente vuelve a la tienda con aviso de bienvenida
 }
 exit;

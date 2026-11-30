@@ -58,11 +58,12 @@ CREATE TABLE productos (
   id_producto    INT AUTO_INCREMENT PRIMARY KEY,   -- PK
   id_categoria   INT NOT NULL,                     -- FK → categorias
   nombre         VARCHAR(100) NOT NULL,
-  descripcion    TEXT,                             -- detalle técnico (temperatura, diámetro, compatibilidad)
+  descripcion    TEXT,                             -- detalle técnico separado por " · " (ej.: "1,75 mm · 190–220 °C")
   material       VARCHAR(30),                      -- PLA, PETG, resina, etc.
   precio         DECIMAL(10,2) NOT NULL CHECK (precio > 0),     -- DECIMAL(10,2) = hasta 10 dígitos, 2 decimales
   stock          INT NOT NULL DEFAULT 0 CHECK (stock >= 0),     -- el stock nunca puede ser negativo
-  imagen         VARCHAR(255),                     -- ruta de la foto
+  imagen         VARCHAR(255),                     -- foto del producto (por ahora, un emoji provisorio)
+  etiqueta       VARCHAR(20),                      -- sello destacado opcional: "Más vendido", "Nuevo"
   activo         BOOLEAN NOT NULL DEFAULT 1,       -- 1 = se muestra en el catálogo, 0 = oculto
   CONSTRAINT fk_productos_categorias FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
 );
@@ -124,13 +125,25 @@ INSERT INTO categorias (nombre, descripcion) VALUES
  ('Herramientas','Espátulas, kits de limpieza, secadores'),
  ('Upgrades','Mejoras para la impresora');
 
--- Productos: el primer número es el id_categoria (FK) al que pertenecen
-INSERT INTO productos (id_categoria, nombre, descripcion, material, precio, stock) VALUES
- (1,'Filamento PLA 1 kg','1,75 mm, 190-220 °C','PLA',18500,40),
- (1,'Filamento PETG 1 kg','1,75 mm, piezas funcionales','PETG',21900,25),
- (2,'Resina estándar gris 1 L','405 nm','Resina',32000,15),
- (3,'Kit 10 boquillas 0,4 mm','Compatibles MK8','Latón',7900,60),
- (5,'Extrusor directo de aluminio','Ender 3 / CR-10','Aluminio',38900,9);
+-- Productos: el primer número es el id_categoria (FK) al que pertenecen.
+-- La tienda (index.php) lee estos datos y arma las tarjetas del catálogo:
+--   - descripcion: cada parte separada por " · " se muestra como un chip.
+--   - imagen: un emoji provisorio hasta tener las fotos reales.
+--   - etiqueta: sello opcional; NULL = sin sello.
+--   - stock 0 = "Sin stock"; menos de 10 = sello "Últimas unidades".
+INSERT INTO productos (id_categoria, nombre, descripcion, material, precio, stock, imagen, etiqueta) VALUES
+ (1,'Filamento PLA 1 kg',              '1,75 mm · 190–220 °C · Ideal para empezar',      'PLA',      18500, 40, '🧵', 'Más vendido'),
+ (1,'Filamento PETG 1 kg',             '1,75 mm · 230–250 °C · Piezas funcionales',      'PETG',     21900, 25, '🧵', NULL),
+ (1,'Filamento TPU flexible 500 g',    '1,75 mm · Shore 95A · Fundas y juntas',          'TPU',      19800, 12, '🧵', NULL),
+ (2,'Resina estándar gris 1 L',        '405 nm · SLA / MSLA · Alto detalle',             'Resina',   32000, 15, '🧪', NULL),
+ (2,'Resina lavable en agua 1 L',      '405 nm · Se lava con agua',                      'Resina',   36500,  0, '🧪', NULL),
+ (3,'Kit 10 boquillas 0,4 mm',         'Latón · MK8 · Ender 3 / CR-10',                  'Latón',     7900, 60, '🔩', NULL),
+ (3,'Cama PEI magnética 235×235',      '235 × 235 mm · Magnética · Despegue fácil',      'PEI',      24500, 18, '🟫', NULL),
+ (4,'Espátula + kit de limpieza',      'Espátula · Agujas · Pinza',                      'Acero',     9800, 35, '🧰', NULL),
+ (4,'Secador de filamento',            'Hasta 70 °C · 1 bobina · Imprime mientras seca', NULL,       54900,  7, '♨️', NULL),
+ (5,'Extrusor directo de aluminio',    'Aluminio · Ideal flexibles · Ender 3 / CR-10',   'Aluminio', 38900,  9, '⚙️', NULL),
+ (5,'Sensor de nivelación automática', 'Tipo BLTouch · Nivelación automática',           NULL,       45500, 11, '📡', 'Nuevo'),
+ (5,'Ventiladores silenciosos x2',     '24 V · 40 × 40 mm · Menos ruido',                NULL,       12300, 22, '🌀', NULL);
 
 -- Usuarios de prueba. Las contraseñas están CIFRADAS con password_hash() de PHP:
 --   Cliente:       cliente@capa3d.com / 123456

@@ -42,11 +42,11 @@ $productos = mysqli_query($conexion,
   <!-- ===== Encabezado del panel ===== -->
   <header class="header">
     <div class="contenedor">
-      <a href="index.html" class="marca"><img src="img/logo.svg" alt="Logo de Capa3D"><b>Capa<span>3D</span></b></a>
+      <a href="index.php" class="marca"><img src="img/logo.svg" alt="Logo de Capa3D"><b>Capa<span>3D</span></b></a>
       <!-- htmlspecialchars() muestra el texto de forma segura: si tuviera código
            HTML o JavaScript, se ve como texto y no se ejecuta (protección XSS). -->
       <?php /* La etiqueta corta "<?=" es lo mismo que "echo": imprime el valor en la página. */ ?>
-      <span>Hola, <?= htmlspecialchars($_SESSION["nombre"]) ?> · <a href="index.html">Ver tienda</a> · <a href="logout.php">Cerrar sesión</a></span>
+      <span>Hola, <?= htmlspecialchars($_SESSION["nombre"]) ?> · <a href="index.php">Ver tienda</a> · <a href="logout.php">Cerrar sesión</a></span>
     </div>
   </header>
 
