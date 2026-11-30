@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 760" width="1060" height="760" font-family="Arial, Helvetica, sans-serif">
+  <!-- Diagrama de casos de uso (UML) de la tienda Capa3D -->
+  <defs>
+    <marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#ffffff" stroke="#0F172A" stroke-width="1.5"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#334155" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1060" height="760" fill="#ffffff"/>
+  <text x="530" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">Casos de uso — Tienda online Capa3D</text>
+
+  <!-- Límite del sistema -->
+  <rect x="220" y="55" width="620" height="685" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="530" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Tienda Capa3D</text>
+
+  <!-- Actores -->
+  <g stroke="#0F172A" stroke-width="2" fill="none">
+    <circle cx="100" cy="140" r="14"/><line x1="100" y1="154" x2="100" y2="195"/><line x1="75" y1="170" x2="125" y2="170"/>
+    <line x1="100" y1="195" x2="78" y2="228"/><line x1="100" y1="195" x2="122" y2="228"/>
+    <circle cx="100" cy="470" r="14"/><line x1="100" y1="484" x2="100" y2="525"/><line x1="75" y1="500" x2="125" y2="500"/>
+    <line x1="100" y1="525" x2="78" y2="558"/><line x1="100" y1="525" x2="122" y2="558"/>
+    <circle cx="960" cy="230" r="14"/><line x1="960" y1="244" x2="960" y2="285"/><line x1="935" y1="260" x2="985" y2="260"/>
+    <line x1="960" y1="285" x2="938" y2="318"/><line x1="960" y1="285" x2="982" y2="318"/>
+  </g>
+  <text x="100" y="250" text-anchor="middle" font-size="14" font-weight="bold">Visitante</text>
+  <text x="100" y="580" text-anchor="middle" font-size="14" font-weight="bold">Cliente</text>
+  <text x="960" y="340" text-anchor="middle" font-size="14" font-weight="bold">Administrador</text>
+
+  <!-- Actor sistema externo -->
+  <rect x="890" y="590" width="150" height="60" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="965" y="612" text-anchor="middle" font-size="11" fill="#475569">«sistema externo»</text>
+  <text x="965" y="632" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A8A">Mercado Pago</text>
+
+  <!-- Generalización: el Cliente es un Visitante que inició sesión -->
+  <line x1="100" y1="455" x2="100" y2="262" stroke="#0F172A" stroke-width="1.8" marker-end="url(#gen)"/>
+
+  <!-- Casos de uso -->
+  <g font-size="13" text-anchor="middle" fill="#0F172A">
+    <ellipse cx="400" cy="120" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="400" y="125">Ver catálogo</text>
+    <ellipse cx="400" cy="185" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="400" y="190">Buscar y filtrar productos</text>
+    <ellipse cx="400" cy="250" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="400" y="255">Registrarse</text>
+    <ellipse cx="530" cy="330" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="530" y="335">Iniciar sesión</text>
+    <ellipse cx="400" cy="420" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="400" y="425">Gestionar carrito</text>
+    <ellipse cx="400" cy="500" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="400" y="505">Confirmar pedido</text>
+    <ellipse cx="530" cy="590" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="530" y="595">Pagar con QR</text>
+    <ellipse cx="400" cy="680" rx="130" ry="27" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="400" y="685">Ver mis pedidos</text>
+
+    <ellipse cx="680" cy="150" rx="140" ry="27" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2"/><text x="680" y="155">Cargar / editar producto</text>
+    <ellipse cx="680" cy="230" rx="140" ry="27" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2"/><text x="680" y="235">Ocultar / mostrar producto</text>
+    <ellipse cx="690" cy="440" rx="130" ry="27" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2"/><text x="690" y="445">Ver pedidos y pagos</text>
+  </g>
+
+  <!-- Asociaciones -->
+  <g stroke="#334155" stroke-width="1.6">
+    <!-- Visitante -->
+    <line x1="128" y1="160" x2="272" y2="122"/>
+    <line x1="128" y1="170" x2="272" y2="185"/>
+    <line x1="128" y1="180" x2="275" y2="246"/>
+    <line x1="128" y1="190" x2="405" y2="322"/>
+    <!-- Cliente -->
+    <line x1="128" y1="490" x2="272" y2="425"/>
+    <line x1="128" y1="500" x2="272" y2="500"/>
+    <line x1="128" y1="510" x2="405" y2="586"/>
+    <line x1="128" y1="520" x2="280" y2="672"/>
+    <!-- Administrador -->
+    <line x1="932" y1="250" x2="820" y2="158"/>
+    <line x1="932" y1="258" x2="820" y2="232"/>
+    <line x1="932" y1="268" x2="657" y2="330"/>
+    <line x1="932" y1="280" x2="818" y2="436"/>
+    <!-- Mercado Pago -->
+    <line x1="890" y1="620" x2="660" y2="592"/>
+  </g>
+
+  <!-- «include»: confirmar pedido incluye pagar con QR -->
+  <path d="M440,527 C 455,555 470,565 478,566" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="430" y="560" text-anchor="end" font-size="12" font-style="italic" fill="#475569">«include»</text>
+
+  <text x="112" y="360" font-size="11" fill="#475569">es un</text>
+  <text x="112" y="374" font-size="11" fill="#475569">visitante</text>
+  <text x="112" y="388" font-size="11" fill="#475569">registrado</text>
+</svg>

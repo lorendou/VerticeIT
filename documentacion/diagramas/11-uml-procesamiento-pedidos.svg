@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 980" width="1240" height="980" font-family="Arial, Helvetica, sans-serif">
+  <!-- UML — Diagrama de secuencia: procesamiento de pedidos en Capa3D -->
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F172A"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#475569" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1240" height="980" fill="#ffffff"/>
+  <text x="620" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">UML — Diagrama de secuencia: procesamiento de pedidos (Capa3D)</text>
+
+  <!-- Bandas de las tres etapas -->
+  <rect x="0" y="118" width="1240" height="350" fill="#FFF7ED"/>
+  <rect x="0" y="476" width="1240" height="145" fill="#EEF2FF"/>
+  <rect x="0" y="629" width="1240" height="300" fill="#F0FDF4"/>
+  <g font-size="12" font-weight="bold" fill="#475569">
+    <text x="12" y="136">ETAPA 1 · AGREGAR AL CARRITO</text>
+    <text x="12" y="494">ETAPA 2 · CONFIRMAR PEDIDO</text>
+    <text x="12" y="647">ETAPA 3 · PAGAR CON QR (SIMULADO)</text>
+  </g>
+
+  <!-- Participantes -->
+  <g font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="40" y="55" width="140" height="44" rx="4" fill="#1E3A8A"/><text x="110" y="82" fill="#fff">Cliente (navegador)</text>
+    <rect x="280" y="55" width="120" height="44" rx="4" fill="#1E3A8A"/><text x="340" y="82" fill="#fff">index.php</text>
+    <rect x="520" y="55" width="120" height="44" rx="4" fill="#1E3A8A"/><text x="580" y="82" fill="#fff">carrito.php</text>
+    <rect x="760" y="55" width="120" height="44" rx="4" fill="#1E3A8A"/><text x="820" y="82" fill="#fff">pagar.php</text>
+    <rect x="1010" y="55" width="140" height="44" rx="4" fill="#F97316"/><text x="1080" y="82" fill="#fff">MySQL (capa3d_db)</text>
+  </g>
+  <g stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5">
+    <line x1="110" y1="99" x2="110" y2="940"/><line x1="340" y1="99" x2="340" y2="940"/>
+    <line x1="580" y1="99" x2="580" y2="940"/><line x1="820" y1="99" x2="820" y2="940"/>
+    <line x1="1080" y1="99" x2="1080" y2="940"/>
+  </g>
+
+  <!-- Mensajes: línea llena = pedido; punteada = respuesta -->
+  <g font-size="13" fill="#0F172A" text-anchor="middle">
+    <!-- Etapa 1 -->
+    <line x1="110" y1="160" x2="578" y2="160" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="345" y="153">1: POST accion=agregar, id</text>
+    <line x1="580" y1="195" x2="1078" y2="195" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="830" y="188">2: SELECT precio, stock (consulta preparada)</text>
+    <line x1="1080" y1="225" x2="582" y2="225" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="830" y="218" fill="#475569">fila del producto</text>
+    <path d="M580,250 h45 v28 h-43" fill="none" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="635" y="262" text-anchor="start">3: ¿cantidad &lt; stock? → suma 1</text>
+    <text x="635" y="278" text-anchor="start">al carrito ($_SESSION)</text>
+    <line x1="580" y1="320" x2="112" y2="320" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="345" y="313" fill="#475569">4: redirige a index.php#producto-N + aviso</text>
+    <line x1="110" y1="360" x2="338" y2="360" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="225" y="353">5: GET index.php</text>
+    <line x1="340" y1="392" x2="1078" y2="392" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="710" y="385">SELECT productos activos y categorías</text>
+    <line x1="1080" y1="420" x2="342" y2="420" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="710" y="413" fill="#475569">filas</text>
+    <line x1="340" y1="452" x2="112" y2="452" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="225" y="445" fill="#475569">catálogo + contador del carrito</text>
+
+    <!-- Etapa 2 -->
+    <line x1="110" y1="520" x2="578" y2="520" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="345" y="513">6: POST accion=confirmar, dirección</text>
+    <line x1="580" y1="555" x2="1078" y2="555" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="830" y="548">7: BEGIN · INSERT pedidos · INSERT detalle_pedido ×N · COMMIT</text>
+    <line x1="1080" y1="583" x2="582" y2="583" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="830" y="576" fill="#475569">id del pedido nuevo</text>
+    <line x1="580" y1="610" x2="112" y2="610" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="345" y="603" fill="#475569">8: redirige a pagar.php?pedido=N</text>
+
+    <!-- Etapa 3 -->
+    <line x1="110" y1="672" x2="818" y2="672" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="465" y="665">9: GET pagar.php?pedido=N</text>
+    <line x1="820" y1="705" x2="1078" y2="705" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="950" y="698">SELECT pedido del usuario</text>
+    <line x1="1080" y1="733" x2="822" y2="733" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="950" y="726" fill="#475569">pedido y detalle</text>
+    <line x1="820" y1="765" x2="112" y2="765" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="465" y="758" fill="#475569">pantalla de pago: QR + total</text>
+    <line x1="110" y1="805" x2="818" y2="805" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="465" y="798">10: POST accion=aprobar (simulación del pago)</text>
+    <line x1="820" y1="848" x2="1078" y2="848" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/>
+    <text x="950" y="826">11: BEGIN · UPDATE stock · INSERT pagos</text>
+    <text x="950" y="841">· UPDATE pedido = pagado · COMMIT</text>
+    <line x1="1080" y1="878" x2="822" y2="878" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="950" y="871" fill="#475569">OK (o ROLLBACK si falta stock)</text>
+    <line x1="820" y1="912" x2="112" y2="912" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/>
+    <text x="465" y="905" fill="#475569">12: comprobante «Pago aprobado» con código SIM-…</text>
+  </g>
+
+  <g font-size="12" fill="#475569">
+    <line x1="20" y1="962" x2="70" y2="962" stroke="#0F172A" stroke-width="1.8" marker-end="url(#s)"/><text x="80" y="966">mensaje (pedido)</text>
+    <line x1="200" y1="962" x2="250" y2="962" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#r)"/><text x="260" y="966">respuesta</text>
+    <text x="360" y="966">Todas las consultas usan sentencias preparadas (mysqli_prepare). Cada POST termina redirigiendo (patrón POST → redirección → GET).</text>
+  </g>
+</svg>

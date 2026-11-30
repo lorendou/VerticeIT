@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Arial, Helvetica, sans-serif">
+  <!-- Diagrama entidad-relación de la base vertice_db (sitio de la consultora) -->
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">DER — Base de datos vertice_db (consultora)</text>
+
+  <g font-size="13" fill="#0F172A">
+    <!-- Tabla usuarios -->
+    <rect x="50" y="70" width="360" height="160" fill="#ffffff" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="50" y="70" width="360" height="32" fill="#1E3A8A"/>
+    <text x="230" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">usuarios</text>
+    <text x="62" y="124" font-weight="bold" fill="#B45309">PK</text><text x="100" y="124" font-weight="bold">id_usuario</text><text x="400" y="124" text-anchor="end" fill="#475569">INT · AI</text>
+    <line x1="50" y1="130" x2="410" y2="130" stroke="#E2E8F0"/>
+    <text x="100" y="148">nombre</text><text x="400" y="148" text-anchor="end" fill="#475569">VARCHAR(80) · NN</text>
+    <text x="100" y="172">email</text><text x="400" y="172" text-anchor="end" fill="#475569">VARCHAR(100) · NN · UQ</text>
+    <text x="100" y="196">password_hash</text><text x="400" y="196" text-anchor="end" fill="#475569">VARCHAR(255) · NN</text>
+    <text x="100" y="220">fecha_alta</text><text x="400" y="220" text-anchor="end" fill="#475569">DATETIME · NN</text>
+
+    <!-- Tabla consultas -->
+    <rect x="490" y="70" width="360" height="208" fill="#ffffff" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="490" y="70" width="360" height="32" fill="#1E3A8A"/>
+    <text x="670" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">consultas</text>
+    <text x="502" y="124" font-weight="bold" fill="#B45309">PK</text><text x="540" y="124" font-weight="bold">id_consulta</text><text x="840" y="124" text-anchor="end" fill="#475569">INT · AI</text>
+    <line x1="490" y1="130" x2="850" y2="130" stroke="#E2E8F0"/>
+    <text x="540" y="148">nombre</text><text x="840" y="148" text-anchor="end" fill="#475569">VARCHAR(100) · NN</text>
+    <text x="540" y="172">email</text><text x="840" y="172" text-anchor="end" fill="#475569">VARCHAR(100) · NN</text>
+    <text x="540" y="196">servicio</text><text x="840" y="196" text-anchor="end" fill="#475569">VARCHAR(50) · NN</text>
+    <text x="540" y="220">mensaje</text><text x="840" y="220" text-anchor="end" fill="#475569">TEXT · NN</text>
+    <text x="540" y="244">fecha</text><text x="840" y="244" text-anchor="end" fill="#475569">DATETIME · NN</text>
+    <text x="540" y="268">atendida</text><text x="840" y="268" text-anchor="end" fill="#475569">TINYINT(1) · NN · default 0</text>
+  </g>
+
+  <text x="450" y="315" text-anchor="middle" font-size="13" fill="#475569">Las dos tablas son independientes: el administrador lee y marca consultas, pero no hay clave foránea entre ellas.</text>
+  <text x="450" y="338" text-anchor="middle" font-size="12" fill="#64748B">PK = clave primaria · AI = autoincremental · NN = NOT NULL · UQ = UNIQUE</text>
+</svg>

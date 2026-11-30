@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 980" width="1300" height="980" font-family="Arial, Helvetica, sans-serif">
+  <!-- DFD nivel 1 de la tienda Capa3D -->
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="1300" height="980" fill="#ffffff"/>
+  <text x="650" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0F172A">DFD nivel 1 — Tienda online Capa3D</text>
+
+  <g font-size="13" fill="#0F172A">
+    <!-- ===== Entidades externas ===== -->
+    <rect x="20" y="420" width="160" height="70" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="100" y="460" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">Cliente</text>
+
+    <rect x="1120" y="330" width="160" height="70" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="1200" y="370" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">Administrador</text>
+
+    <rect x="1120" y="640" width="160" height="70" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="1200" y="670" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">Mercado Pago</text>
+    <text x="1200" y="690" text-anchor="middle" fill="#334155">(simulado)</text>
+
+    <!-- ===== Procesos ===== -->
+    <circle cx="700" cy="110" r="62" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+    <text x="700" y="98" text-anchor="middle" font-weight="bold" fill="#9A3412">2.0</text>
+    <text x="700" y="117" text-anchor="middle" font-weight="bold">Autenticar</text>
+    <text x="700" y="134" text-anchor="middle" font-weight="bold">usuario</text>
+
+    <circle cx="330" cy="230" r="62" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+    <text x="330" y="218" text-anchor="middle" font-weight="bold" fill="#9A3412">1.0</text>
+    <text x="330" y="237" text-anchor="middle" font-weight="bold">Registrar</text>
+    <text x="330" y="254" text-anchor="middle" font-weight="bold">cliente</text>
+
+    <circle cx="330" cy="470" r="62" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+    <text x="330" y="458" text-anchor="middle" font-weight="bold" fill="#9A3412">3.0</text>
+    <text x="330" y="477" text-anchor="middle" font-weight="bold">Mostrar</text>
+    <text x="330" y="494" text-anchor="middle" font-weight="bold">catálogo</text>
+
+    <circle cx="330" cy="700" r="62" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+    <text x="330" y="688" text-anchor="middle" font-weight="bold" fill="#9A3412">4.0</text>
+    <text x="330" y="707" text-anchor="middle" font-weight="bold">Gestionar</text>
+    <text x="330" y="724" text-anchor="middle" font-weight="bold">carrito</text>
+
+    <circle cx="640" cy="820" r="62" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+    <text x="640" y="808" text-anchor="middle" font-weight="bold" fill="#9A3412">5.0</text>
+    <text x="640" y="827" text-anchor="middle" font-weight="bold">Registrar</text>
+    <text x="640" y="844" text-anchor="middle" font-weight="bold">pedido</text>
+
+    <circle cx="1010" cy="790" r="62" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+    <text x="1010" y="778" text-anchor="middle" font-weight="bold" fill="#9A3412">6.0</text>
+    <text x="1010" y="797" text-anchor="middle" font-weight="bold">Procesar</text>
+    <text x="1010" y="814" text-anchor="middle" font-weight="bold">pago</text>
+
+    <circle cx="1000" cy="480" r="62" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5"/>
+    <text x="1000" y="468" text-anchor="middle" font-weight="bold" fill="#9A3412">7.0</text>
+    <text x="1000" y="487" text-anchor="middle" font-weight="bold">Gestionar</text>
+    <text x="1000" y="504" text-anchor="middle" font-weight="bold">productos</text>
+
+    <!-- ===== Almacenes ===== -->
+    <g>
+      <line x1="610" y1="200" x2="790" y2="200" stroke="#1E3A8A" stroke-width="2"/><line x1="610" y1="240" x2="790" y2="240" stroke="#1E3A8A" stroke-width="2"/>
+      <line x1="650" y1="200" x2="650" y2="240" stroke="#1E3A8A" stroke-width="2"/><rect x="610" y="201" width="40" height="38" fill="#EEF2FF"/>
+      <text x="630" y="225" text-anchor="middle" font-weight="bold" fill="#1E3A8A">D1</text><text x="720" y="225" text-anchor="middle" font-weight="bold">usuarios</text>
+    </g>
+    <g>
+      <line x1="560" y1="440" x2="740" y2="440" stroke="#1E3A8A" stroke-width="2"/><line x1="560" y1="480" x2="740" y2="480" stroke="#1E3A8A" stroke-width="2"/>
+      <line x1="600" y1="440" x2="600" y2="480" stroke="#1E3A8A" stroke-width="2"/><rect x="560" y="441" width="40" height="38" fill="#EEF2FF"/>
+      <text x="580" y="465" text-anchor="middle" font-weight="bold" fill="#1E3A8A">D2</text><text x="670" y="465" text-anchor="middle" font-weight="bold">productos</text>
+    </g>
+    <g>
+      <line x1="560" y1="540" x2="740" y2="540" stroke="#1E3A8A" stroke-width="2"/><line x1="560" y1="580" x2="740" y2="580" stroke="#1E3A8A" stroke-width="2"/>
+      <line x1="600" y1="540" x2="600" y2="580" stroke="#1E3A8A" stroke-width="2"/><rect x="560" y="541" width="40" height="38" fill="#EEF2FF"/>
+      <text x="580" y="565" text-anchor="middle" font-weight="bold" fill="#1E3A8A">D3</text><text x="670" y="565" text-anchor="middle" font-weight="bold">categorias</text>
+    </g>
+    <g>
+      <line x1="760" y1="650" x2="920" y2="650" stroke="#1E3A8A" stroke-width="2"/><line x1="760" y1="690" x2="920" y2="690" stroke="#1E3A8A" stroke-width="2"/>
+      <line x1="800" y1="650" x2="800" y2="690" stroke="#1E3A8A" stroke-width="2"/><rect x="760" y="651" width="40" height="38" fill="#EEF2FF"/>
+      <text x="780" y="675" text-anchor="middle" font-weight="bold" fill="#1E3A8A">D4</text><text x="860" y="675" text-anchor="middle" font-weight="bold">pedidos</text>
+    </g>
+    <g>
+      <line x1="760" y1="900" x2="940" y2="900" stroke="#1E3A8A" stroke-width="2"/><line x1="760" y1="940" x2="940" y2="940" stroke="#1E3A8A" stroke-width="2"/>
+      <line x1="800" y1="900" x2="800" y2="940" stroke="#1E3A8A" stroke-width="2"/><rect x="760" y="901" width="40" height="38" fill="#EEF2FF"/>
+      <text x="780" y="925" text-anchor="middle" font-weight="bold" fill="#1E3A8A">D5</text><text x="870" y="925" text-anchor="middle" font-weight="bold">detalle_pedido</text>
+    </g>
+    <g>
+      <line x1="1100" y1="900" x2="1260" y2="900" stroke="#1E3A8A" stroke-width="2"/><line x1="1100" y1="940" x2="1260" y2="940" stroke="#1E3A8A" stroke-width="2"/>
+      <line x1="1140" y1="900" x2="1140" y2="940" stroke="#1E3A8A" stroke-width="2"/><rect x="1100" y="901" width="40" height="38" fill="#EEF2FF"/>
+      <text x="1120" y="925" text-anchor="middle" font-weight="bold" fill="#1E3A8A">D6</text><text x="1200" y="925" text-anchor="middle" font-weight="bold">pagos</text>
+    </g>
+
+    <!-- ===== Flujos ===== -->
+    <!-- Cliente -->
+    <line x1="140" y1="420" x2="290" y2="277" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="205" y="320" text-anchor="end">datos de registro /</text><text x="205" y="336" text-anchor="end">confirmación</text>
+    <line x1="180" y1="430" x2="640" y2="135" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="465" y="300">email y contraseña /</text><text x="465" y="316">sesión iniciada</text>
+    <line x1="180" y1="458" x2="267" y2="465" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="225" y="398" text-anchor="middle">búsqueda, filtro /</text><text x="225" y="414" text-anchor="middle">catálogo</text>
+    <line x1="140" y1="490" x2="290" y2="652" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="200" y="620" text-anchor="end">producto, cantidad /</text><text x="200" y="636" text-anchor="end">carrito, QR, comprobante</text>
+
+    <!-- Administrador -->
+    <line x1="1130" y1="330" x2="758" y2="135" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="960" y="205">email y contraseña / sesión</text>
+    <line x1="1130" y1="390" x2="1055" y2="450" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="1100" y="440">datos del producto /</text><text x="1100" y="456">listado, pedidos</text>
+
+    <!-- Con almacenes -->
+    <line x1="392" y1="225" x2="608" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="530" y="250" text-anchor="middle">cliente nuevo (con hash)</text>
+    <line x1="700" y1="172" x2="700" y2="198" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="710" y="190">usuario / hash</text>
+
+    <line x1="558" y1="460" x2="394" y2="465" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="476" y="452" text-anchor="middle">productos activos</text>
+    <line x1="558" y1="560" x2="385" y2="500" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="470" y="560" text-anchor="middle">categorías</text>
+
+    <line x1="938" y1="478" x2="742" y2="462" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="840" y="455" text-anchor="middle">producto nuevo / editado</text>
+    <line x1="742" y1="560" x2="945" y2="510" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="850" y="560" text-anchor="middle">categorías</text>
+
+    <line x1="610" y1="482" x2="378" y2="660" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="440" y="640">precio y stock</text>
+
+    <line x1="390" y1="725" x2="582" y2="795" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="470" y="790" text-anchor="middle">ítems + dirección</text>
+    <line x1="690" y1="782" x2="770" y2="692" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="680" y="735" text-anchor="end">pedido pendiente</text>
+    <line x1="696" y1="850" x2="770" y2="898" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="700" y="900" text-anchor="end">líneas del pedido</text>
+
+    <line x1="955" y1="760" x2="900" y2="692" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="935" y="725" text-anchor="start">pedido / estado "pagado"</text>
+    <line x1="930" y1="898" x2="965" y2="836" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="955" y="880">cantidades</text>
+    <!-- Copia del almacén D2 (se dibuja dos veces para no cruzar el diagrama; la línea extra lo indica) -->
+    <line x1="1080" y1="520" x2="1260" y2="520" stroke="#1E3A8A" stroke-width="2"/><line x1="1080" y1="560" x2="1260" y2="560" stroke="#1E3A8A" stroke-width="2"/>
+    <line x1="1120" y1="520" x2="1120" y2="560" stroke="#1E3A8A" stroke-width="2"/><line x1="1112" y1="520" x2="1112" y2="560" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="1080" y="521" width="32" height="38" fill="#EEF2FF"/>
+    <text x="1096" y="545" text-anchor="middle" font-weight="bold" fill="#1E3A8A">D2</text><text x="1190" y="545" text-anchor="middle" font-weight="bold">productos</text>
+    <line x1="1045" y1="738" x2="1120" y2="562" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="1130" y="605">stock descontado</text>
+    <line x1="1060" y1="830" x2="1110" y2="898" stroke="#334155" stroke-width="2" marker-end="url(#f)"/>
+    <text x="1095" y="860">pago</text>
+    <line x1="1070" y1="770" x2="1125" y2="712" stroke="#334155" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)"/>
+    <text x="1200" y="732" text-anchor="middle">monto / resultado</text>
+  </g>
+</svg>
