@@ -2,8 +2,16 @@
 <!-- =====================================================================
      index.html — Página principal de la tienda Capa3D
      (proyecto desarrollado por Vértice IT S.A.S. para su cliente Capa3D)
-     Tiene: encabezado con menú, banner, beneficios, catálogo agrupado
-     por categoría y pie de página. Solo HTML y CSS.
+
+     Partes de la página, en orden:
+       1. Barra de anuncio (envío gratis / cuotas)
+       2. Encabezado con logo, menú, carrito y sesión
+       3. Banner principal con la animación de una pieza imprimiéndose
+       4. Franja de beneficios
+       5. Catálogo: buscador + filtros (quedan fijos arriba) y productos
+       6. Guía rápida de materiales
+       7. Pie de página
+     Los estilos están en css/estilos.css y las interacciones en js/capa3d.js.
      ===================================================================== -->
 <html lang="es">
 <head>
@@ -20,15 +28,21 @@
 
   <!-- ===== Aviso de bienvenida =====
        Oculto por defecto. Aparece cuando login.php manda al cliente a
-       "index.html#bienvenido" (selector :target de CSS, sin JavaScript).
-       Incluye el link para cerrar la sesión. -->
+       "index.html#bienvenido" (selector :target de CSS, sin JavaScript). -->
   <div class="bienvenida" id="bienvenido">
     <div class="contenedor">
       ✅ Iniciaste sesión correctamente. ¡Ya podés comprar! · <a href="logout.php">Cerrar sesión</a>
     </div>
   </div>
 
-  <!-- ===== Encabezado: logo, menú y botones de carrito / sesión ===== -->
+  <!-- ===== 1. Barra de anuncio ===== -->
+  <div class="anuncio">
+    <div class="contenedor">
+      🚚 <b>Envío gratis</b> en compras desde $ 50.000 · 💳 <b>3 cuotas sin interés</b> con Mercado Pago
+    </div>
+  </div>
+
+  <!-- ===== 2. Encabezado: logo, menú y botones de carrito / sesión ===== -->
   <header class="header">
     <div class="contenedor">
       <a href="index.html" class="marca">
@@ -42,234 +56,413 @@
       <nav class="nav">
         <a href="#inicio">Inicio</a>
         <a href="#catalogo">Catálogo</a>
-        <a href="#beneficios">Por qué elegirnos</a>
+        <a href="#guia">Guía de materiales</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
       <div class="acciones">
-        <a href="login.html" class="carrito-btn" title="Ver carrito">🛒</a>
+        <!-- Ícono de carrito dibujado con SVG (líneas). Lleva al login porque
+             para comprar hay que iniciar sesión. -->
+        <a href="login.html" class="carrito-btn" title="Ver carrito" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        </a>
         <a href="login.html" class="btn btn-primario">Iniciar sesión</a>
       </div>
     </div>
   </header>
 
-  <!-- ===== Banner principal ===== -->
+  <!-- ===== 3. Banner principal (hero) =====
+       Fondo oscuro con una grilla, como la cama de una impresora 3D.
+       A la derecha, una animación hecha solo con CSS: el cabezal va y viene
+       y la pieza se "imprime" capa por capa (cada capa aparece después de
+       la anterior). Cada <span> de .pieza es una capa; "--i" es su número
+       de orden, que el CSS usa para calcular su ancho y su demora. -->
   <section class="hero" id="inicio">
     <div class="contenedor">
-      <div>
-        <h1>Todo para tu impresora 3D, capa por capa.</h1>
-        <p>Filamentos, resinas, repuestos y upgrades seleccionados para makers que imprimen en casa. Envíos a todo el país.</p>
+      <div class="hero-texto">
+        <span class="hero-etiqueta">● Nuevos ingresos de filamento todas las semanas</span>
+        <h1>Todo para tu impresora 3D, <span>capa por capa.</span></h1>
+        <p>Filamentos, resinas, repuestos y upgrades seleccionados para makers que imprimen en casa. Con ficha técnica de cada producto y envíos a todo el país.</p>
         <div class="botones">
-          <a href="#catalogo" class="btn btn-naranja">Ver catálogo</a>
-          <a href="registro.html" class="btn btn-borde">Crear cuenta</a>
+          <a href="#catalogo" class="btn btn-naranja btn-grande">Ver catálogo</a>
+          <a href="registro.html" class="btn btn-borde btn-grande">Crear cuenta</a>
         </div>
+        <!-- Datos destacados debajo de los botones -->
+        <ul class="hero-datos">
+          <li><b>+120</b> productos</li>
+          <li><b>24–72 h</b> de entrega</li>
+          <li><b>5</b> categorías</li>
+        </ul>
       </div>
-      <img src="img/logo.svg" alt="Capas de impresión 3D">
+
+      <!-- Animación de la impresora. aria-hidden="true": es decorativa,
+           los lectores de pantalla la ignoran. -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="impresora">
+          <div class="eje"></div>       <!-- barra horizontal por donde se mueve el cabezal -->
+          <div class="cabezal"></div>   <!-- el cabezal con la boquilla -->
+          <div class="pieza">           <!-- la pieza que se imprime: 6 capas -->
+            <span style="--i:0"></span>
+            <span style="--i:1"></span>
+            <span style="--i:2"></span>
+            <span style="--i:3"></span>
+            <span style="--i:4"></span>
+            <span style="--i:5"></span>
+          </div>
+          <div class="cama"></div>      <!-- la cama de impresión -->
+        </div>
+        <!-- Tarjetitas que "flotan" alrededor de la impresora -->
+        <div class="flotante f1">🧵 PLA · PETG · TPU</div>
+        <div class="flotante f2">🌡️ Ficha técnica en cada producto</div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== Beneficios ===== -->
+  <!-- ===== 4. Franja de beneficios =====
+       Íconos dibujados con SVG: cada <path> o <rect> es una línea del dibujo.
+       El color y el grosor de las líneas los define el CSS (.beneficio svg). -->
   <section class="beneficios" id="beneficios">
     <div class="contenedor">
-      <div class="beneficio"><div class="icono">🚚</div><h3>Envíos a todo el país</h3><p>Seguimiento online de tu pedido.</p></div>
-      <div class="beneficio"><div class="icono">🧪</div><h3>Ficha técnica</h3><p>Temperatura, diámetro y compatibilidad.</p></div>
-      <div class="beneficio"><div class="icono">💳</div><h3>Pago seguro</h3><p>Con Mercado Pago, en cuotas.</p></div>
-      <div class="beneficio"><div class="icono">🛠️</div><h3>Asesoramiento</h3><p>Te ayudamos a elegir el repuesto correcto.</p></div>
+      <div class="beneficio">
+        <span class="icono"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+        <div><h3>Envíos a todo el país</h3><p>Seguimiento online de tu pedido.</p></div>
+      </div>
+      <div class="beneficio">
+        <span class="icono"><svg viewBox="0 0 24 24"><path d="M9 2h6v4H9z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 12h8M8 16h5"/></svg></span>
+        <div><h3>Ficha técnica</h3><p>Temperatura, diámetro y compatibilidad.</p></div>
+      </div>
+      <div class="beneficio">
+        <span class="icono"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></span>
+        <div><h3>Pago seguro</h3><p>Mercado Pago, hasta 3 cuotas sin interés.</p></div>
+      </div>
+      <div class="beneficio">
+        <span class="icono"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <div><h3>Asesoramiento</h3><p>Te ayudamos a elegir el repuesto correcto.</p></div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== Catálogo ===== -->
+  <!-- ===== 5. Catálogo ===== -->
   <section class="seccion" id="catalogo">
     <div class="contenedor">
-      <h2>Catálogo</h2>
-      <p class="sub">Buscá un producto o filtrá por categoría.</p>
+      <div class="seccion-titulo">
+        <span class="sobretitulo">Tienda</span>
+        <h2>Catálogo</h2>
+        <p class="sub">Buscá un producto o filtrá por categoría.</p>
+      </div>
 
-      <!-- Accesos a cada categoría (enlaces internos, sin JavaScript) -->
-      <!-- Buscador: filtra los productos mientras se escribe (js/capa3d.js, parte 4).
-           type="search" agrega una "x" para borrar en algunos navegadores. -->
-      <input type="search" id="buscador" class="buscador" placeholder="🔍 Buscar producto, material o impresora (ej.: PETG, Ender 3)..." aria-label="Buscar productos">
+      <!-- Barra del catálogo: buscador + filtros. Con "position: sticky" (en el
+           CSS) queda fija arriba mientras se recorren los productos. -->
+      <div class="barra-catalogo">
+        <!-- Buscador: filtra los productos mientras se escribe (js/capa3d.js, parte 4). -->
+        <label class="buscador-caja">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="buscador" class="buscador" placeholder="Buscar producto, material o impresora (ej.: PETG, Ender 3)" aria-label="Buscar productos">
+        </label>
 
-      <!-- Botones de categoría.
-           Sin JavaScript son enlaces que saltan a cada sección (#filamentos...).
-           Con JavaScript filtran el catálogo (parte 3); data-categoria indica cuál. -->
-      <nav class="filtros">
-        <a class="filtro activo" href="#catalogo" data-categoria="todos">Todos</a>
-        <a class="filtro" href="#filamentos" data-categoria="filamentos">Filamentos</a>
-        <a class="filtro" href="#resinas" data-categoria="resinas">Resinas</a>
-        <a class="filtro" href="#repuestos" data-categoria="repuestos">Repuestos</a>
-        <a class="filtro" href="#herramientas" data-categoria="herramientas">Herramientas</a>
-        <a class="filtro" href="#upgrades" data-categoria="upgrades">Upgrades</a>
-      </nav>
+        <!-- Botones de categoría.
+             Sin JavaScript son enlaces que saltan a cada sección (#filamentos...).
+             Con JavaScript filtran el catálogo (parte 3); data-categoria indica cuál. -->
+        <nav class="filtros">
+          <a class="filtro activo" href="#catalogo" data-categoria="todos">Todos</a>
+          <a class="filtro" href="#filamentos" data-categoria="filamentos">🧵 Filamentos</a>
+          <a class="filtro" href="#resinas" data-categoria="resinas">🧪 Resinas</a>
+          <a class="filtro" href="#repuestos" data-categoria="repuestos">🔩 Repuestos</a>
+          <a class="filtro" href="#herramientas" data-categoria="herramientas">🧰 Herramientas</a>
+          <a class="filtro" href="#upgrades" data-categoria="upgrades">⚙️ Upgrades</a>
+        </nav>
+      </div>
 
-      <!-- Mensaje para cuando la búsqueda no encuentra nada. "hidden" lo deja oculto;
-           el JavaScript lo muestra si no queda ningún producto a la vista. -->
+      <!-- Mensaje para cuando la búsqueda no encuentra nada (lo muestra el JS). -->
       <p class="sin-resultados" id="sin-resultados" hidden>😕 No encontramos productos con esa búsqueda. Probá con otra palabra.</p>
 
       <!-- ---------- Filamentos ----------
            Cada categoría tiene un título con id (para que el enlace #filamentos
-           lleve hasta acá) y una grilla de productos. Cada producto es un
-           <article> con: foto (emoji), categoría, nombre, detalle, stock,
-           precio y botón. "Comprar" lleva al login porque hay que iniciar
-           sesión para comprar. Un producto sin stock muestra el botón gris. -->
-      <h3 class="titulo-categoria" id="filamentos">Filamentos</h3>
+           lleve hasta acá) y una grilla de productos.
+           Cada producto es un <article> con:
+             - .foto: fondo con el color de la categoría, emoji y etiqueta opcional
+               ("Más vendido", "Nuevo", "Últimas unidades").
+             - .info: categoría, nombre, especificaciones (lista .specs),
+               stock con un puntito de color, precio, cuotas y botón.
+           "Agregar" lleva al login porque hay que iniciar sesión para comprar.
+           Un producto sin stock muestra el botón gris y la foto atenuada. -->
+      <h3 class="titulo-categoria" id="filamentos">Filamentos <small>3 productos</small></h3>
       <div class="grilla">
         <article class="producto">
-          <div class="foto">🧵</div>
+          <div class="foto foto-filamentos"><span class="sello sello-top">Más vendido</span><span class="emoji">🧵</span></div>
           <div class="info">
             <span class="categoria">Filamentos</span>
             <h4>Filamento PLA 1 kg</h4>
-            <p class="detalle">1,75 mm · Impresión a 190–220 °C. Ideal para empezar.</p>
-            <span class="stock">Stock: 40 u.</span>
-            <div class="pie"><span class="precio">$ 18.500</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>1,75 mm</li><li>190–220 °C</li><li>Ideal para empezar</li></ul>
+            <p class="stock stock-ok">En stock · 40 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 18.500</span><span class="cuotas">3 cuotas de $ 6.167</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
         <article class="producto">
-          <div class="foto">🧵</div>
+          <div class="foto foto-filamentos"><span class="emoji">🧵</span></div>
           <div class="info">
             <span class="categoria">Filamentos</span>
             <h4>Filamento PETG 1 kg</h4>
-            <p class="detalle">1,75 mm · Resistente y apto para piezas funcionales.</p>
-            <span class="stock">Stock: 25 u.</span>
-            <div class="pie"><span class="precio">$ 21.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>1,75 mm</li><li>230–250 °C</li><li>Piezas funcionales</li></ul>
+            <p class="stock stock-ok">En stock · 25 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 21.900</span><span class="cuotas">3 cuotas de $ 7.300</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
         <article class="producto">
-          <div class="foto">🧵</div>
+          <div class="foto foto-filamentos"><span class="emoji">🧵</span></div>
           <div class="info">
             <span class="categoria">Filamentos</span>
             <h4>Filamento TPU flexible 500 g</h4>
-            <p class="detalle">1,75 mm · Shore 95A, para fundas y juntas.</p>
-            <span class="stock">Stock: 12 u.</span>
-            <div class="pie"><span class="precio">$ 19.800</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>1,75 mm</li><li>Shore 95A</li><li>Fundas y juntas</li></ul>
+            <p class="stock stock-poco">Pocas unidades · 12 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 19.800</span><span class="cuotas">3 cuotas de $ 6.600</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
       </div>
 
       <!-- ---------- Resinas ---------- -->
-      <h3 class="titulo-categoria" id="resinas">Resinas</h3>
+      <h3 class="titulo-categoria" id="resinas">Resinas <small>2 productos</small></h3>
       <div class="grilla">
         <article class="producto">
-          <div class="foto">🧪</div>
+          <div class="foto foto-resinas"><span class="emoji">🧪</span></div>
           <div class="info">
             <span class="categoria">Resinas</span>
             <h4>Resina estándar gris 1 L</h4>
-            <p class="detalle">Para impresoras SLA/MSLA de 405 nm.</p>
-            <span class="stock">Stock: 15 u.</span>
-            <div class="pie"><span class="precio">$ 32.000</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>405 nm</li><li>SLA / MSLA</li><li>Alto detalle</li></ul>
+            <p class="stock stock-ok">En stock · 15 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 32.000</span><span class="cuotas">3 cuotas de $ 10.667</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
-        <article class="producto">
-          <div class="foto">🧪</div>
+        <article class="producto agotado">
+          <div class="foto foto-resinas"><span class="sello sello-agotado">Sin stock</span><span class="emoji">🧪</span></div>
           <div class="info">
             <span class="categoria">Resinas</span>
             <h4>Resina lavable en agua 1 L</h4>
-            <p class="detalle">Sin alcohol isopropílico para el lavado.</p>
-            <span class="stock">Sin stock</span>
-            <div class="pie"><span class="precio">$ 36.500</span><span class="btn btn-deshabilitado">Sin stock</span></div>
+            <ul class="specs"><li>405 nm</li><li>Se lava con agua</li></ul>
+            <p class="stock stock-no">Sin stock</p>
+            <div class="pie">
+              <div><span class="precio">$ 36.500</span><span class="cuotas">Avisame cuando ingrese</span></div>
+              <span class="btn btn-deshabilitado btn-chico">Sin stock</span>
+            </div>
           </div>
         </article>
       </div>
 
       <!-- ---------- Repuestos ---------- -->
-      <h3 class="titulo-categoria" id="repuestos">Repuestos</h3>
+      <h3 class="titulo-categoria" id="repuestos">Repuestos <small>2 productos</small></h3>
       <div class="grilla">
         <article class="producto">
-          <div class="foto">🔩</div>
+          <div class="foto foto-repuestos"><span class="emoji">🔩</span></div>
           <div class="info">
             <span class="categoria">Repuestos</span>
             <h4>Kit 10 boquillas 0,4 mm</h4>
-            <p class="detalle">Compatibles con Ender 3, CR-10 y similares (MK8).</p>
-            <span class="stock">Stock: 60 u.</span>
-            <div class="pie"><span class="precio">$ 7.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>Latón</li><li>MK8</li><li>Ender 3 / CR-10</li></ul>
+            <p class="stock stock-ok">En stock · 60 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 7.900</span><span class="cuotas">3 cuotas de $ 2.633</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
         <article class="producto">
-          <div class="foto">🟫</div>
+          <div class="foto foto-repuestos"><span class="emoji">🟫</span></div>
           <div class="info">
             <span class="categoria">Repuestos</span>
             <h4>Cama PEI magnética 235×235</h4>
-            <p class="detalle">Las piezas se despegan doblando la chapa.</p>
-            <span class="stock">Stock: 18 u.</span>
-            <div class="pie"><span class="precio">$ 24.500</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>235 × 235 mm</li><li>Magnética</li><li>Despegue fácil</li></ul>
+            <p class="stock stock-ok">En stock · 18 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 24.500</span><span class="cuotas">3 cuotas de $ 8.167</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
       </div>
 
       <!-- ---------- Herramientas ---------- -->
-      <h3 class="titulo-categoria" id="herramientas">Herramientas</h3>
+      <h3 class="titulo-categoria" id="herramientas">Herramientas <small>2 productos</small></h3>
       <div class="grilla">
         <article class="producto">
-          <div class="foto">🧰</div>
+          <div class="foto foto-herramientas"><span class="emoji">🧰</span></div>
           <div class="info">
             <span class="categoria">Herramientas</span>
             <h4>Espátula + kit de limpieza</h4>
-            <p class="detalle">Espátula, agujas de limpieza y pinza.</p>
-            <span class="stock">Stock: 35 u.</span>
-            <div class="pie"><span class="precio">$ 9.800</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>Espátula</li><li>Agujas</li><li>Pinza</li></ul>
+            <p class="stock stock-ok">En stock · 35 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 9.800</span><span class="cuotas">3 cuotas de $ 3.267</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
         <article class="producto">
-          <div class="foto">♨️</div>
+          <div class="foto foto-herramientas"><span class="sello sello-poco">Últimas unidades</span><span class="emoji">♨️</span></div>
           <div class="info">
             <span class="categoria">Herramientas</span>
             <h4>Secador de filamento</h4>
-            <p class="detalle">Mantiene el filamento seco mientras imprimís.</p>
-            <span class="stock">Stock: 7 u.</span>
-            <div class="pie"><span class="precio">$ 54.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>Hasta 70 °C</li><li>1 bobina</li><li>Imprime mientras seca</li></ul>
+            <p class="stock stock-poco">Pocas unidades · 7 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 54.900</span><span class="cuotas">3 cuotas de $ 18.300</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
       </div>
 
       <!-- ---------- Upgrades ---------- -->
-      <h3 class="titulo-categoria" id="upgrades">Upgrades</h3>
+      <h3 class="titulo-categoria" id="upgrades">Upgrades <small>3 productos</small></h3>
       <div class="grilla">
         <article class="producto">
-          <div class="foto">⚙️</div>
+          <div class="foto foto-upgrades"><span class="sello sello-poco">Últimas unidades</span><span class="emoji">⚙️</span></div>
           <div class="info">
             <span class="categoria">Upgrades</span>
             <h4>Extrusor directo de aluminio</h4>
-            <p class="detalle">Mejora la impresión de flexibles. Ender 3 / CR-10.</p>
-            <span class="stock">Stock: 9 u.</span>
-            <div class="pie"><span class="precio">$ 38.900</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>Aluminio</li><li>Ideal flexibles</li><li>Ender 3 / CR-10</li></ul>
+            <p class="stock stock-poco">Pocas unidades · 9 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 38.900</span><span class="cuotas">3 cuotas de $ 12.967</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
         <article class="producto">
-          <div class="foto">📡</div>
+          <div class="foto foto-upgrades"><span class="sello sello-nuevo">Nuevo</span><span class="emoji">📡</span></div>
           <div class="info">
             <span class="categoria">Upgrades</span>
             <h4>Sensor de nivelación automática</h4>
-            <p class="detalle">Nivelación de cama automática tipo BLTouch.</p>
-            <span class="stock">Stock: 11 u.</span>
-            <div class="pie"><span class="precio">$ 45.500</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>Tipo BLTouch</li><li>Nivelación automática</li></ul>
+            <p class="stock stock-poco">Pocas unidades · 11 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 45.500</span><span class="cuotas">3 cuotas de $ 15.167</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
         <article class="producto">
-          <div class="foto">🌀</div>
+          <div class="foto foto-upgrades"><span class="emoji">🌀</span></div>
           <div class="info">
             <span class="categoria">Upgrades</span>
             <h4>Ventiladores silenciosos x2</h4>
-            <p class="detalle">24 V, 40×40 mm. Menos ruido en tu casa.</p>
-            <span class="stock">Stock: 22 u.</span>
-            <div class="pie"><span class="precio">$ 12.300</span><a href="login.html" class="btn btn-naranja">Comprar</a></div>
+            <ul class="specs"><li>24 V</li><li>40 × 40 mm</li><li>Menos ruido</li></ul>
+            <p class="stock stock-ok">En stock · 22 u.</p>
+            <div class="pie">
+              <div><span class="precio">$ 12.300</span><span class="cuotas">3 cuotas de $ 4.100</span></div>
+              <a href="login.html" class="btn btn-naranja btn-chico">Agregar</a>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ===== Pie: datos de la tienda y crédito a la consultora que hizo el sitio =====
-       "../index.html" sube una carpeta y vuelve al sitio de Vértice IT. -->
+  <!-- ===== 6. Guía rápida de materiales =====
+       Contenido útil para el maker que no sabe qué material elegir.
+       Cada tarjeta tiene el nombre del material, para qué sirve y 3 datos
+       en una lista de definiciones (<dl>: <dt> = dato, <dd> = valor).
+       La barrita .nivel muestra la dificultad: el ancho lo da "--nivel" (de 1 a 3). -->
+  <section class="seccion guia" id="guia">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <span class="sobretitulo">Guía rápida</span>
+        <h2>¿Qué material elijo?</h2>
+        <p class="sub">Una comparación simple para acertar en tu próxima impresión.</p>
+      </div>
+      <div class="guia-grilla">
+        <article class="material">
+          <h3>PLA</h3>
+          <p>El más fácil de imprimir. Ideal para figuras, prototipos y para empezar.</p>
+          <dl>
+            <dt>Temperatura</dt><dd>190–220 °C</dd>
+            <dt>Cama caliente</dt><dd>Opcional</dd>
+            <dt>Dificultad</dt><dd><span class="nivel" style="--nivel:1"></span></dd>
+          </dl>
+        </article>
+        <article class="material">
+          <h3>PETG</h3>
+          <p>Más resistente y flexible que el PLA. Para piezas que se usan de verdad.</p>
+          <dl>
+            <dt>Temperatura</dt><dd>230–250 °C</dd>
+            <dt>Cama caliente</dt><dd>70–80 °C</dd>
+            <dt>Dificultad</dt><dd><span class="nivel" style="--nivel:2"></span></dd>
+          </dl>
+        </article>
+        <article class="material">
+          <h3>TPU</h3>
+          <p>Flexible como goma. Fundas de celular, juntas y ruedas.</p>
+          <dl>
+            <dt>Temperatura</dt><dd>210–230 °C</dd>
+            <dt>Velocidad</dt><dd>Baja</dd>
+            <dt>Dificultad</dt><dd><span class="nivel" style="--nivel:3"></span></dd>
+          </dl>
+        </article>
+        <article class="material">
+          <h3>Resina</h3>
+          <p>Detalle altísimo para miniaturas y joyería. Requiere impresora SLA/MSLA.</p>
+          <dl>
+            <dt>Luz</dt><dd>405 nm</dd>
+            <dt>Post-proceso</dt><dd>Lavado + curado</dd>
+            <dt>Dificultad</dt><dd><span class="nivel" style="--nivel:2"></span></dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. Pie de página =====
+       Cuatro columnas: marca, tienda, cuenta y contacto. Abajo, los medios
+       de pago y el crédito a la consultora que hizo el sitio
+       ("../index.html" sube una carpeta y vuelve al sitio de Vértice IT). -->
   <footer class="footer" id="contacto">
     <div class="contenedor">
-      <div>
-        <strong>Capa3D</strong><br>
-        Insumos para impresión 3D hogareña.<br>
-        contacto@capa3d.com.ar · (011) 4000-3030
+      <div class="footer-columnas">
+        <div>
+          <a href="index.html" class="marca marca-clara"><img src="img/logo.svg" alt=""><b>Capa<span>3D</span></b></a>
+          <p>Insumos para impresión 3D hogareña. Elegidos por makers, para makers.</p>
+        </div>
+        <div>
+          <h4>Tienda</h4>
+          <ul>
+            <li><a href="#filamentos">Filamentos</a></li>
+            <li><a href="#resinas">Resinas</a></li>
+            <li><a href="#repuestos">Repuestos</a></li>
+            <li><a href="#upgrades">Upgrades</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Mi cuenta</h4>
+          <ul>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="registro.html">Crear cuenta</a></li>
+            <li><a href="#guia">Guía de materiales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>contacto@capa3d.com.ar</li>
+            <li>(011) 4000-3030</li>
+            <li>Lunes a viernes de 9 a 18 h</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        Sitio desarrollado por <a href="../index.html"><strong>Vértice IT S.A.S.</strong></a><br>
-        Av. Corrientes 1234, piso 5, CABA<br>
-        © 2026 Todos los derechos reservados.
+      <div class="footer-base">
+        <div class="pagos">
+          <span>Mercado Pago</span><span>Visa</span><span>Mastercard</span><span>Transferencia</span>
+        </div>
+        <p>© 2026 Capa3D · Sitio desarrollado por <a href="../index.html"><strong>Vértice IT S.A.S.</strong></a></p>
       </div>
     </div>
   </footer>
