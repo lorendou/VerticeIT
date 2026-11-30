@@ -63,8 +63,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } else {
             $_SESSION["aviso"] = "⚠️ No hay más stock de ese producto";
         }
-        // Volvemos a la tienda, a la tarjeta del producto (#producto-N).
-        header("Location: index.php#producto-" . $id);
+        // Si se agregó desde la página de detalle (ver.php), volvemos ahí;
+        // si no, a la tienda, a la tarjeta del producto (#producto-N).
+        if (($_POST["volver"] ?? "") === "detalle") {
+            header("Location: ver.php?id=" . $id);
+        } else {
+            header("Location: index.php#producto-" . $id);
+        }
         exit;
     }
 

@@ -277,7 +277,8 @@ function e($texto) {
           ?>
             <!-- id="producto-N": carrito.php vuelve a esta tarjeta después de agregar. -->
             <article class="producto<?= $sinStock ? " agotado" : "" ?>" id="producto-<?= $p["id_producto"] ?>">
-              <div class="foto foto-<?= e($slug) ?>">
+              <!-- La foto es un enlace a la página de detalle del producto (ver.php). -->
+              <a href="ver.php?id=<?= $p["id_producto"] ?>" class="foto foto-<?= e($slug) ?>" aria-label="Ver detalle de <?= e($p["nombre"]) ?>">
                 <?php
                 // La columna "imagen" puede tener una RUTA a una foto (img/productos/...)
                 // o un emoji provisorio. preg_match() revisa si termina en .jpg, .png, etc.
@@ -292,10 +293,11 @@ function e($texto) {
                 <?php if ($sello): ?>
                   <span class="sello <?= $clasesSello[$sello] ?? "sello-top" ?>"><?= e($sello) ?></span>
                 <?php endif; ?>
-              </div>
+              </a>
               <div class="info">
                 <span class="categoria"><?= e($c["nombre"]) ?></span>
-                <h4><?= e($p["nombre"]) ?></h4>
+                <!-- El nombre también lleva al detalle, donde se pueden hacer preguntas. -->
+                <h4><a href="ver.php?id=<?= $p["id_producto"] ?>" class="link-producto"><?= e($p["nombre"]) ?></a></h4>
                 <ul class="specs">
                   <?php foreach ($specs as $s): ?><li><?= e($s) ?></li><?php endforeach; ?>
                 </ul>

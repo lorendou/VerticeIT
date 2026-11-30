@@ -2,10 +2,12 @@
 // =====================================================================
 //  admin.php — Panel de administración de Capa3D
 //
-//  Solo puede entrar un usuario con rol "admin". Tiene dos partes:
+//  Solo puede entrar un usuario con rol "admin". Tiene tres partes:
 //   1. Productos: lista todos (visibles y ocultos), con botones para
 //      cargar uno nuevo, editarlo (producto.php) y ocultarlo/mostrarlo.
 //   2. Pedidos: los pedidos de los clientes con el estado del pago.
+//   3. Preguntas: las consultas que los clientes dejan en la página de
+//      cada producto (ver.php); el dueño las responde desde acá.
 //
 //  ¿Por qué "ocultar" y no "borrar"? Un producto que ya está en algún
 //  pedido no se puede borrar: la tabla detalle_pedido lo referencia con
@@ -38,6 +40,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["accion"] ?? "") === "visib
     exit;
 }
 
+// ---------- Acción: responder una pregunta de un cliente (llega por POST) ----------
+if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["accion"] ?? "") === "responder") {
+    $idPregunta = (int) ($_POST["id"] ?? 0);
+    $respuesta  = trim($_POST["respuesta"] ?? "");   // trim() saca los espacios de los bordes
+
+    // Validación: la respuesta no puede estar vacía ni pasar de 1000 letras.
+    if ($respuesta === "" || mb_strlen($respuesta) > 1000) {
+        $_SESSION["aviso"] = "⚠️ La respuesta tiene que tener entre 1 y 1000 caracteres";
+    } else {
+        // Guardamos la respuesta y la fecha. NOW() = la fecha y hora actual.
+        $sql = mysqli_prepare($conexion, "UPDATE preguntas SET respuesta = ?, fecha_respuesta = NOW() WHERE id_pregunta = ?");
+        mysqli_stmt_bind_param($sql, "si", $respuesta, $idPregunta);   // s = texto, i = número
+        mysqli_stmt_execute($sql);
+        $_SESSION["aviso"] = "✅ Respuesta publicada en la página del producto";
+    }
+    header("Location: admin.php#preguntas");   // POST → redirigir → GET
+    exit;
+}
+
 // Aviso de un solo uso (por ejemplo, "Se cargó el producto ...").
 $aviso = $_SESSION["aviso"] ?? "";
 unset($_SESSION["aviso"]);
@@ -61,6 +82,20 @@ $pedidos = mysqli_query($conexion,
      JOIN usuarios u ON pe.id_usuario = u.id_usuario
      LEFT JOIN pagos pa ON pa.id_pedido = pe.id_pedido
      ORDER BY pe.id_pedido DESC");
+
+// Traer las preguntas con el producto y el cliente.
+// "respuesta IS NULL" vale 1 si no está respondida: ordenando por eso de
+// mayor a menor, las que faltan responder quedan arriba de todo.
+$preguntas = mysqli_query($conexion,
+    "SELECT pr.id_pregunta, pr.id_producto, pr.pregunta, pr.fecha, pr.respuesta,
+            p.nombre AS producto, u.nombre, u.apellido
+     FROM preguntas pr
+     JOIN productos p ON pr.id_producto = p.id_producto
+     JOIN usuarios u  ON pr.id_usuario  = u.id_usuario
+     ORDER BY pr.respuesta IS NULL DESC, pr.fecha DESC");
+
+// Cuántas preguntas faltan responder (para mostrarlo en el título).
+$sinResponder = mysqli_fetch_row(mysqli_query($conexion, "SELECT COUNT(*) FROM preguntas WHERE respuesta IS NULL"))[0];
 
 // Funciones de ayuda.
 function e($texto) { return htmlspecialchars($texto ?? "", ENT_QUOTES, "UTF-8"); }   // evita XSS
@@ -170,6 +205,40 @@ function precio($valor) { return "$ " . number_format($valor, 0, ",", "."); }   
               <td><span class="estado estado-<?= e($pe["estado"]) ?>"><?= e(ucfirst($pe["estado"])) ?></span></td>
               <!-- Si hubo un intento de pago, mostramos su estado y el código; si no, una raya. -->
               <td><?= $pe["estado_pago"] ? e(ucfirst($pe["estado_pago"]) . " · " . $pe["codigo_transaccion"]) : "—" ?></td>
+            </tr>
+          <?php endwhile; ?>
+        </table>
+      </div>
+
+      <!-- ===== 3. Preguntas de los clientes ===== -->
+      <h2 style="margin-top:48px;" id="preguntas">Preguntas <span class="estado <?= $sinResponder > 0 ? "estado-pendiente" : "estado-pagado" ?>"><?= $sinResponder ?> sin responder</span></h2>
+      <p class="sub" style="margin-bottom:16px;">Consultas que dejan los clientes en la página de cada producto. La respuesta se publica ahí mismo.</p>
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <tr><th>Producto</th><th>Cliente</th><th>Fecha</th><th>Pregunta</th><th>Respuesta</th></tr>
+          <?php if (mysqli_num_rows($preguntas) === 0): ?>
+            <tr><td colspan="5">Todavía no hay preguntas.</td></tr>
+          <?php endif; ?>
+          <?php while ($pr = mysqli_fetch_assoc($preguntas)): ?>
+            <tr>
+              <td><a href="ver.php?id=<?= $pr["id_producto"] ?>#preguntas" class="link-producto"><?= e($pr["producto"]) ?></a></td>
+              <td><?= e($pr["nombre"] . " " . $pr["apellido"]) ?></td>
+              <td><?= date("d/m/Y", strtotime($pr["fecha"])) ?></td>
+              <td><?= e($pr["pregunta"]) ?></td>
+              <td>
+                <?php if ($pr["respuesta"]): ?>
+                  <!-- Ya respondida: mostramos el texto. -->
+                  <?= e($pr["respuesta"]) ?>
+                <?php else: ?>
+                  <!-- Sin responder: un mini formulario para contestar. -->
+                  <form method="post" class="form-responder">
+                    <input type="hidden" name="accion" value="responder">
+                    <input type="hidden" name="id" value="<?= $pr["id_pregunta"] ?>">
+                    <textarea name="respuesta" rows="2" maxlength="1000" required placeholder="Escribí tu respuesta…"></textarea>
+                    <button type="submit" class="btn btn-naranja btn-chico">Responder</button>
+                  </form>
+                <?php endif; ?>
+              </td>
             </tr>
           <?php endwhile; ?>
         </table>

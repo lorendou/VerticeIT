@@ -18,6 +18,8 @@
                                  17. Sesión, carrito y pedidos
                                  18. Pago con QR (simulación)
                                  19. Alta y edición de productos (admin)
+                                 20. Fotos de productos
+                                 21. Detalle del producto y preguntas
    ===================================================================== */
 
 
@@ -760,3 +762,66 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 /* Créditos de las fotos en el pie de página. */
 .creditos { font-size: .72rem; color: #64748B; margin-top: 10px; }
 .creditos a { text-decoration: underline; }
+
+
+/* =====================================================================
+   21. Página de detalle del producto (ver.php) y preguntas al vendedor
+   ===================================================================== */
+
+/* Enlaces del catálogo hacia el detalle: la foto y el nombre. */
+a.foto { color: inherit; }
+.link-producto { color: inherit; }
+.link-producto:hover { color: var(--azul-claro); text-decoration: underline; }
+
+/* Migas de pan ("Inicio › Filamentos › ..."). */
+.migas { font-size: .85rem; color: var(--gris); margin-bottom: 18px; }
+.migas a { color: var(--azul-claro); }
+
+/* Detalle: dos columnas (foto | datos). En el celular, una sola (ver abajo). */
+.detalle {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 24px; box-shadow: var(--sombra);
+}
+.detalle-foto { height: 380px; border-radius: 12px; }
+.detalle-foto .emoji { font-size: 7rem; }
+.detalle-info { display: flex; flex-direction: column; gap: 12px; }
+.detalle-info .categoria { font-size: .78rem; color: var(--naranja); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.detalle-info h1 { font-size: 1.9rem; line-height: 1.2; }
+.detalle-info .specs { flex: none; }
+.detalle-dato { color: var(--gris); }
+.detalle-precio { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; margin-top: 8px; }
+.detalle-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+/* Sección de preguntas. */
+.preguntas { margin-top: 40px; max-width: 820px; }
+.preguntas h2 { margin-bottom: 16px; }
+.form-pregunta {
+  display: grid; gap: 10px; justify-items: start; margin-bottom: 24px;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px;
+}
+.form-pregunta textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 10px;
+  font: inherit; background: #FBFCFE; resize: vertical;
+}
+.form-pregunta textarea:focus { outline: 3px solid rgba(37,99,235,.18); border-color: var(--azul-claro); background: #fff; }
+.pregunta-login, .sin-preguntas { color: var(--gris); margin-bottom: 20px; }
+.pregunta-login a { color: var(--azul-claro); font-weight: 600; }
+
+/* Cada pregunta: tarjeta blanca; la respuesta va con un borde naranja a la izquierda. */
+.pregunta { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+.pregunta-texto { font-weight: 600; }
+.pregunta-meta { font-size: .78rem; color: var(--gris); margin-top: 4px; }
+.respuesta { margin-top: 12px; padding: 10px 14px; border-left: 3px solid var(--naranja); background: #FFF7ED; border-radius: 0 8px 8px 0; }
+.respuesta-pendiente { margin-top: 10px; font-size: .85rem; color: var(--ambar); font-weight: 600; }
+
+/* Panel del admin: formulario para responder dentro de la tabla. */
+.form-responder { display: flex; gap: 8px; align-items: flex-start; }
+.form-responder textarea { flex: 1; min-width: 220px; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; resize: vertical; }
+
+@media (max-width: 760px) {
+  .detalle { grid-template-columns: 1fr; padding: 16px; gap: 20px; }
+  .detalle-foto { height: 260px; }
+  .detalle-info h1 { font-size: 1.5rem; }
+  .form-responder { flex-direction: column; }
+}

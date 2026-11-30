@@ -2,13 +2,14 @@
 --  Base de datos de la tienda Capa3D  ·  Desarrollado por Vértice IT S.A.S.
 --  Motor: MySQL / MariaDB (el que trae XAMPP) · Codificación: utf8mb4
 --
---  6 tablas:
+--  7 tablas:
 --    usuarios        → clientes y administradores (con contraseña cifrada)
 --    categorias      → grupos de productos (filamentos, resinas...)
 --    productos       → el catálogo
 --    pedidos         → cada compra de un cliente
 --    detalle_pedido  → qué productos tiene cada pedido
 --    pagos           → el cobro de cada pedido (Mercado Pago)
+--    preguntas       → consultas de los clientes sobre un producto y la respuesta del dueño
 --
 --  Glosario:
 --    PK (PRIMARY KEY) = clave primaria: identifica cada fila, no se repite.
@@ -113,6 +114,24 @@ CREATE TABLE pagos (
   CONSTRAINT fk_pagos_pedidos FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido)
 );
 
+-- ---------------------------------------------------------------------
+-- preguntas: consultas que los clientes dejan en la página de un producto
+-- (ver.php) y la respuesta del dueño, que contesta desde el panel (admin.php).
+-- Relaciones: un producto tiene muchas preguntas (1 a N) y
+--             un usuario hace muchas preguntas (1 a N).
+-- ---------------------------------------------------------------------
+CREATE TABLE preguntas (
+  id_pregunta     INT AUTO_INCREMENT PRIMARY KEY,  -- PK
+  id_producto     INT NOT NULL,                    -- FK → productos (sobre qué producto pregunta)
+  id_usuario      INT NOT NULL,                    -- FK → usuarios (quién pregunta)
+  pregunta        VARCHAR(500) NOT NULL,           -- el texto de la consulta (máximo 500 letras)
+  fecha           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  respuesta       VARCHAR(1000),                   -- NULL = todavía no la contestaron
+  fecha_respuesta DATETIME,                        -- se completa al responder
+  CONSTRAINT fk_preguntas_productos FOREIGN KEY (id_producto) REFERENCES productos(id_producto),
+  CONSTRAINT fk_preguntas_usuarios  FOREIGN KEY (id_usuario)  REFERENCES usuarios(id_usuario)
+);
+
 -- =====================================================================
 -- Datos de ejemplo
 -- =====================================================================
@@ -153,3 +172,8 @@ INSERT INTO productos (id_categoria, nombre, descripcion, material, precio, stoc
 INSERT INTO usuarios (nombre, apellido, email, password_hash, rol) VALUES
  ('Juan','Pérez','cliente@capa3d.com','$2y$10$BcZ08RgjCbn5xsjMxG0c/OUtVlSfDRYxaYiSObC8dTVX/0/W3Ed3O','cliente'),
  ('Mateo','Gómez','admin@capa3d.com','$2y$10$md0EGWjW7Bt4pHH6.DKr2O8r/YlXGFfXnh3yPTFbElvdAVRbAQmom','admin');
+
+-- Preguntas de ejemplo de Juan Pérez (id_usuario 1): una ya respondida y una sin responder.
+INSERT INTO preguntas (id_producto, id_usuario, pregunta, respuesta, fecha_respuesta) VALUES
+ (1, 1, '¿El PLA sirve para una Ender 3 sin cama caliente?', '¡Sí! El PLA imprime bien con la cama fría. Te recomendamos limpiar la cama con alcohol antes de cada impresión.', NOW()),
+ (10, 1, '¿El extrusor viene con los tornillos para instalarlo?', NULL, NULL);
