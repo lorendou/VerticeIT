@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | Capa3D</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="login-pagina">
+
+    <!-- Panel lateral con la marca -->
+    <section class="login-lateral">
+      <img src="img/logo.svg" alt="Logo de Capa3D">
+      <h1>Bienvenido a Capa3D</h1>
+      <p>Ingresá para seguir tus pedidos, guardar tu dirección de envío y comprar más rápido.</p>
+    </section>
+
+    <!-- Formulario -->
+    <section class="login-form-zona">
+      <div class="login-caja">
+        <a href="index.html" class="volver">← Volver a la tienda</a>
+
+        <h2>Iniciar sesión</h2>
+        <p class="sub">Ingresá con tu email y contraseña.</p>
+
+        <!-- Se muestra solo cuando login.php redirige a login.html#error (CSS :target) -->
+        <div class="mensaje-error" id="error">Email o contraseña incorrectos.</div>
+
+        <!-- Los datos se envían a login.php, que los verifica contra la tabla usuarios de MySQL.
+             required, type="email" y minlength validan los campos sin JavaScript (HTML5). -->
+        <form action="login.php" method="post">
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          </div>
+
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" minlength="6" required>
+          </div>
+
+          <div class="opciones">
+            <label><input type="checkbox" name="recordar"> Recordarme</label>
+            <a href="#">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primario">Ingresar</button>
+        </form>
+
+        <p class="registro">¿No tenés cuenta? <a href="#">Registrate</a></p>
+
+        <div class="demo">
+          <strong>Usuarios de prueba:</strong><br>
+          Cliente: cliente@capa3d.com / 123456<br>
+          Administrador: admin@capa3d.com / admin123
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
