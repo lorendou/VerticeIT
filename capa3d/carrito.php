@@ -13,9 +13,10 @@
 //   B) Si no, muestra el carrito, el total y los pedidos anteriores.
 //
 //  Al CONFIRMAR, el pedido se guarda en las tablas "pedidos" y
-//  "detalle_pedido" con estado "pendiente". Según el diagrama de flujo
-//  de compra, el stock se descuenta recién cuando Mercado Pago aprueba
-//  el pago (próxima etapa), por eso acá todavía no se toca el stock.
+//  "detalle_pedido" con estado "pendiente" y se pasa a pagar.php.
+//  Según el diagrama de flujo de compra, el stock se descuenta recién
+//  cuando se aprueba el pago (eso lo hace pagar.php), por eso acá
+//  todavía no se toca el stock.
 // =====================================================================
 
 session_start();
@@ -140,7 +141,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 mysqli_commit($conexion);   // todo salió bien: se confirma en la base
                 $_SESSION["carrito"] = [];  // vaciamos el carrito
-                $_SESSION["aviso"] = "🎉 ¡Listo! Tu pedido #$idPedido quedó registrado y está pendiente de pago.";
+                $_SESSION["aviso"] = "🎉 Pedido #$idPedido registrado. Ahora pagalo con QR.";
+                // Vamos directo a la pantalla de pago de ese pedido.
+                header("Location: pagar.php?pedido=" . $idPedido);
+                exit;
             } catch (Exception $error) {
                 mysqli_rollback($conexion); // algo falló: se deshace todo
                 $_SESSION["aviso"] = "⚠️ No se pudo registrar el pedido. Probá de nuevo.";
@@ -276,8 +280,8 @@ function e($texto) { return htmlspecialchars($texto ?? "", ENT_QUOTES, "UTF-8");
                 <label for="direccion">Dirección de envío</label>
                 <input type="text" id="direccion" name="direccion" placeholder="Calle, número, ciudad" minlength="5" maxlength="150" required>
               </div>
-              <button type="submit" class="btn btn-naranja btn-grande" style="width:100%;">Confirmar pedido</button>
-              <small>El pago con Mercado Pago se habilita en la próxima etapa del proyecto.</small>
+              <button type="submit" class="btn btn-naranja btn-grande" style="width:100%;">Confirmar y pagar con QR</button>
+              <small>En el paso siguiente pagás con Mercado Pago escaneando un QR (simulación).</small>
             </form>
           </aside>
         </div>
@@ -287,13 +291,21 @@ function e($texto) { return htmlspecialchars($texto ?? "", ENT_QUOTES, "UTF-8");
       <?php if (count($pedidos) > 0): ?>
         <h3 class="titulo-categoria">Mis pedidos <small><?= count($pedidos) ?></small></h3>
         <table class="tabla">
-          <tr><th>Pedido</th><th>Fecha</th><th>Estado</th><th>Total</th></tr>
+          <tr><th>Pedido</th><th>Fecha</th><th>Estado</th><th>Total</th><th></th></tr>
           <?php foreach ($pedidos as $ped): ?>
             <tr>
               <td>#<?= $ped["id_pedido"] ?></td>
               <td><?= date("d/m/Y H:i", strtotime($ped["fecha"])) ?></td>
               <td><span class="estado estado-<?= e($ped["estado"]) ?>"><?= e(ucfirst($ped["estado"])) ?></span></td>
               <td><?= precio($ped["total"]) ?></td>
+              <!-- Si está pendiente, botón para pagarlo; si no, link para ver el comprobante. -->
+              <td>
+                <?php if ($ped["estado"] === "pendiente"): ?>
+                  <a href="pagar.php?pedido=<?= $ped["id_pedido"] ?>" class="btn btn-naranja btn-chico">Pagar</a>
+                <?php else: ?>
+                  <a href="pagar.php?pedido=<?= $ped["id_pedido"] ?>" class="link-detalle">Ver detalle</a>
+                <?php endif; ?>
+              </td>
             </tr>
           <?php endforeach; ?>
         </table>

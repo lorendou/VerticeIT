@@ -47,6 +47,7 @@ El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encim
 | --- | --- |
 | `index.php` | Tienda: arma el catálogo con los productos de la base y muestra "Hola, nombre" y el contador del carrito si se inició sesión |
 | `carrito.php` | Carrito guardado en la sesión (agregar, sumar, restar, quitar, vaciar) y confirmación del pedido en las tablas `pedidos` y `detalle_pedido` |
+| `pagar.php` | Pago con QR **simulado** (no cobra de verdad): aprobado → descuenta stock, guarda en `pagos` y el pedido pasa a "pagado"; rechazado → se puede reintentar |
 | `login.html` + `login.php` | Inicio de sesión; redirige según el rol (cliente o admin) |
 | `registro.html` + `registro.php` | Registro de clientes; guarda la contraseña con `password_hash()` |
 | `admin.php` | Panel del administrador: lista los productos de la base de datos |

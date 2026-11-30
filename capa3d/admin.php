@@ -2,7 +2,8 @@
 // =====================================================================
 //  admin.php — Panel de administración de Capa3D
 //
-//  Lista los productos guardados en la base de datos.
+//  Lista los productos guardados en la base de datos (con su stock
+//  actualizado) y los pedidos de los clientes con el estado del pago.
 //  Solo puede entrar un usuario con rol "admin".
 // =====================================================================
 
@@ -26,6 +27,18 @@ $productos = mysqli_query($conexion,
     "SELECT p.nombre, c.nombre AS categoria, p.precio, p.stock
      FROM productos p JOIN categorias c ON p.id_categoria = c.id_categoria
      ORDER BY c.nombre, p.nombre");
+
+// Traer los pedidos con el nombre del cliente y el resultado del pago.
+// - JOIN usuarios: para mostrar quién compró (pedidos.id_usuario → usuarios).
+// - LEFT JOIN pagos: trae el pago si existe; si el pedido todavía no tiene
+//   ningún intento de pago, igual aparece (con los datos del pago vacíos).
+$pedidos = mysqli_query($conexion,
+    "SELECT pe.id_pedido, pe.fecha, pe.estado, pe.total, u.nombre, u.apellido,
+            pa.estado AS estado_pago, pa.codigo_transaccion
+     FROM pedidos pe
+     JOIN usuarios u ON pe.id_usuario = u.id_usuario
+     LEFT JOIN pagos pa ON pa.id_pedido = pe.id_pedido
+     ORDER BY pe.id_pedido DESC");
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -69,6 +82,30 @@ $productos = mysqli_query($conexion,
             <!-- number_format() muestra el precio con punto de miles: 18500 → 18.500 -->
             <td>$ <?= number_format($p["precio"], 0, ",", ".") ?></td>
             <td><?= $p["stock"] ?></td>
+          </tr>
+        <?php endwhile; ?>
+      </table>
+
+      <!-- ===== Pedidos recibidos ===== -->
+      <h2 style="margin-top:48px;">Pedidos</h2>
+      <p class="sub">Pedidos de los clientes y el resultado de su pago (simulado con QR).</p>
+      <table class="tabla">
+        <tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Pago</th></tr>
+        <?php
+        // mysqli_num_rows() = cuántas filas devolvió la consulta.
+        if (mysqli_num_rows($pedidos) === 0):
+        ?>
+          <tr><td colspan="6">Todavía no hay pedidos.</td></tr>
+        <?php endif; ?>
+        <?php while ($pe = mysqli_fetch_assoc($pedidos)): ?>
+          <tr>
+            <td>#<?= $pe["id_pedido"] ?></td>
+            <td><?= htmlspecialchars($pe["nombre"] . " " . $pe["apellido"]) ?></td>
+            <td><?= date("d/m/Y H:i", strtotime($pe["fecha"])) ?></td>
+            <td>$ <?= number_format($pe["total"], 0, ",", ".") ?></td>
+            <td><span class="estado estado-<?= htmlspecialchars($pe["estado"]) ?>"><?= htmlspecialchars(ucfirst($pe["estado"])) ?></span></td>
+            <!-- Si hubo un intento de pago, mostramos su estado y el código; si no, una raya. -->
+            <td><?= $pe["estado_pago"] ? htmlspecialchars(ucfirst($pe["estado_pago"]) . " · " . $pe["codigo_transaccion"]) : "—" ?></td>
           </tr>
         <?php endwhile; ?>
       </table>
