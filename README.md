@@ -12,7 +12,7 @@ El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encim
 | Archivo | Qué agrega |
 | --- | --- |
 | `js/vertice.js` | Menú ☰ en el celular, sombra del encabezado al bajar, animación de las secciones al aparecer, cifras con contador animado, botón "volver arriba", contador de caracteres en el formulario de contacto y botón para ver la contraseña |
-| `capa3d/js/capa3d.js` | Menú ☰ en el celular, buscador en vivo del catálogo, filtros por categoría sin recargar, botón para ver la contraseña, medidor de seguridad de la contraseña y aviso si las contraseñas del registro no coinciden |
+| `capa3d/js/capa3d.js` | Menú ☰ en el celular, buscador en vivo del catálogo, filtros por categoría sin recargar, botón para ver la contraseña, medidor de seguridad de la contraseña, aviso si las contraseñas del registro no coinciden y vista previa en vivo del producto en el panel del admin |
 
 ## Estructura
 
@@ -50,7 +50,8 @@ El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encim
 | `pagar.php` | Pago con QR **simulado** (no cobra de verdad): aprobado → descuenta stock, guarda en `pagos` y el pedido pasa a "pagado"; rechazado → se puede reintentar |
 | `login.html` + `login.php` | Inicio de sesión; redirige según el rol (cliente o admin) |
 | `registro.html` + `registro.php` | Registro de clientes; guarda la contraseña con `password_hash()` |
-| `admin.php` | Panel del administrador: lista los productos de la base de datos |
+| `admin.php` | Panel del administrador: productos (nuevo, editar, ocultar/mostrar) y pedidos con su pago |
+| `producto.php` | Formulario para cargar o editar un producto, con validación y vista previa en vivo de la tarjeta (JavaScript) |
 | `logout.php` | Cierra la sesión |
 | `conexion.php` | Conexión a la base `capa3d_db` |
 | `sql/capa3d_db.sql` | Crea la base `capa3d_db` con sus 6 tablas, PK, FK y datos de ejemplo (12 productos, 2 usuarios) |

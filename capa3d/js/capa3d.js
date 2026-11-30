@@ -10,6 +10,7 @@
 //    5. Login y registro: botón para mostrar u ocultar la contraseña.
 //    6. Registro: medidor de seguridad de la contraseña.
 //    7. Registro: aviso en vivo si las dos contraseñas no coinciden.
+//    8. Panel del admin: vista previa en vivo del producto (producto.php).
 //
 //  Se carga con "defer": se ejecuta cuando el HTML ya terminó de cargar.
 //  Cada parte primero se fija si los elementos existen en la página
@@ -189,4 +190,84 @@ if (clave && confirmar) {
   // Revisamos cuando cambia cualquiera de los dos campos.
   clave.addEventListener("input", revisarCoincidencia);
   confirmar.addEventListener("input", revisarCoincidencia);
+}
+
+
+// ---------- 8. Vista previa en vivo del producto (producto.php, admin) ----------
+// Mientras el administrador completa el formulario, la tarjeta de la
+// derecha se actualiza al instante y muestra cómo va a quedar en la tienda.
+// Usa las mismas reglas que index.php (sellos, colores del stock, cuotas).
+const formProducto = document.querySelector("#form-producto");
+
+if (formProducto) {
+  // Atajo: $("vp-nombre") busca el elemento con ese id.
+  function $(id) { return document.getElementById(id); }
+
+  // Formatea un número como precio argentino: 18500 → "$ 18.500".
+  // toLocaleString("es-AR") pone el punto de los miles al estilo argentino.
+  function formatoPrecio(numero) {
+    return "$ " + Math.round(numero).toLocaleString("es-AR");
+  }
+
+  function actualizarVistaPrevia() {
+    // --- Leer los valores del formulario ---
+    const nombre = $("nombre").value.trim();
+    const selectCat = $("id_categoria");
+    const categoria = selectCat.options[selectCat.selectedIndex].text;   // texto de la opción elegida
+    const precio = Number($("precio").value) || 0;    // "|| 0": si está vacío, usar 0
+    const textoStock = $("stock").value;
+    const stock = Number(textoStock);
+    const etiqueta = $("etiqueta").value;
+    const activo = $("activo").checked;
+    // El emoji elegido es el botón de radio que está marcado (:checked).
+    const emojiElegido = formProducto.querySelector('input[name="imagen"]:checked');
+
+    // --- Nombre, categoría y emoji ---
+    $("vp-nombre").textContent = nombre || "Nombre del producto";
+    $("vp-categoria").textContent = categoria;
+    $("vp-emoji").textContent = emojiElegido ? emojiElegido.value : "📦";
+    // El fondo de la foto cambia según la categoría (foto-filamentos, foto-resinas...).
+    $("vp-foto").className = "foto foto-" + categoria.toLowerCase();
+
+    // --- Características: un chip por renglón ---
+    const lista = $("vp-specs");
+    lista.innerHTML = "";   // vaciamos la lista para volver a armarla
+    $("descripcion").value.split("\n").forEach(function (renglon) {
+      if (renglon.trim() === "") return;          // salteamos renglones vacíos
+      const chip = document.createElement("li");
+      chip.textContent = renglon.trim();          // textContent: se muestra como texto (seguro)
+      lista.appendChild(chip);
+    });
+
+    // --- Precio y cuotas ---
+    $("vp-precio").textContent = formatoPrecio(precio);
+    $("vp-cuotas").textContent = stock === 0 && textoStock !== ""
+      ? "Avisame cuando ingrese"
+      : "3 cuotas de " + formatoPrecio(precio / 3);
+
+    // --- Stock con color (mismas reglas que la tienda) ---
+    const stockVp = $("vp-stock");
+    if (textoStock === "")  { stockVp.className = "stock stock-no";   stockVp.textContent = "Stock sin cargar"; }
+    else if (stock === 0)   { stockVp.className = "stock stock-no";   stockVp.textContent = "Sin stock"; }
+    else if (stock < 15)    { stockVp.className = "stock stock-poco"; stockVp.textContent = "Pocas unidades · " + stock + " u."; }
+    else                    { stockVp.className = "stock stock-ok";   stockVp.textContent = "En stock · " + stock + " u."; }
+
+    // --- Sello de la foto ---
+    let sello = etiqueta;
+    if (textoStock !== "" && stock === 0) sello = "Sin stock";
+    else if (!sello && textoStock !== "" && stock < 10) sello = "Últimas unidades";
+    const clases = { "Más vendido": "sello-top", "Nuevo": "sello-nuevo", "Últimas unidades": "sello-poco", "Sin stock": "sello-agotado" };
+    const selloVp = $("vp-sello");
+    selloVp.hidden = !sello;                      // sin sello → se esconde
+    selloVp.textContent = sello;
+    selloVp.className = "sello " + (clases[sello] || "");
+
+    // --- Aviso si el producto va a quedar oculto ---
+    $("vp-oculto").hidden = activo;
+  }
+
+  // "input" se dispara al escribir; "change" al elegir en un menú, radio o checkbox.
+  formProducto.addEventListener("input", actualizarVistaPrevia);
+  formProducto.addEventListener("change", actualizarVistaPrevia);
+  actualizarVistaPrevia();   // una vez al abrir la página, con los datos iniciales
 }

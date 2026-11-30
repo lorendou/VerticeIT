@@ -2,9 +2,16 @@
 // =====================================================================
 //  admin.php — Panel de administración de Capa3D
 //
-//  Lista los productos guardados en la base de datos (con su stock
-//  actualizado) y los pedidos de los clientes con el estado del pago.
-//  Solo puede entrar un usuario con rol "admin".
+//  Solo puede entrar un usuario con rol "admin". Tiene dos partes:
+//   1. Productos: lista todos (visibles y ocultos), con botones para
+//      cargar uno nuevo, editarlo (producto.php) y ocultarlo/mostrarlo.
+//   2. Pedidos: los pedidos de los clientes con el estado del pago.
+//
+//  ¿Por qué "ocultar" y no "borrar"? Un producto que ya está en algún
+//  pedido no se puede borrar: la tabla detalle_pedido lo referencia con
+//  una clave foránea, y borrarlo dejaría pedidos "huérfanos". Por eso se
+//  usa la columna "activo": 0 = no se muestra en la tienda, pero sigue
+//  en la base y los pedidos viejos quedan intactos.
 // =====================================================================
 
 session_start();   // recupera la sesión creada en login.php
@@ -19,14 +26,29 @@ if (($_SESSION["rol"] ?? "") !== "admin") {
 
 require "conexion.php";   // conexión a capa3d_db
 
-// Traer los productos junto con el nombre de su categoría.
+// ---------- Acción: ocultar / mostrar un producto (llega por POST) ----------
+if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["accion"] ?? "") === "visibilidad") {
+    $id = (int) ($_POST["id"] ?? 0);
+    // "activo = 1 - activo" invierte el valor: si era 1 pasa a 0, y si era 0 pasa a 1.
+    $sql = mysqli_prepare($conexion, "UPDATE productos SET activo = 1 - activo WHERE id_producto = ?");
+    mysqli_stmt_bind_param($sql, "i", $id);
+    mysqli_stmt_execute($sql);
+    $_SESSION["aviso"] = "👁️ Se cambió la visibilidad del producto en la tienda";
+    header("Location: admin.php");   // POST → redirigir → GET
+    exit;
+}
+
+// Aviso de un solo uso (por ejemplo, "Se cargó el producto ...").
+$aviso = $_SESSION["aviso"] ?? "";
+unset($_SESSION["aviso"]);
+
+// Traer TODOS los productos (también los ocultos) con el nombre de su categoría.
 // JOIN une las tablas productos y categorias usando la clave foránea
 // (productos.id_categoria = categorias.id_categoria).
-// ORDER BY ordena primero por categoría y después por nombre.
 $productos = mysqli_query($conexion,
-    "SELECT p.nombre, c.nombre AS categoria, p.precio, p.stock
+    "SELECT p.id_producto, p.nombre, p.imagen, p.precio, p.stock, p.activo, c.nombre AS categoria
      FROM productos p JOIN categorias c ON p.id_categoria = c.id_categoria
-     ORDER BY c.nombre, p.nombre");
+     ORDER BY c.id_categoria, p.nombre");
 
 // Traer los pedidos con el nombre del cliente y el resultado del pago.
 // - JOIN usuarios: para mostrar quién compró (pedidos.id_usuario → usuarios).
@@ -39,6 +61,10 @@ $pedidos = mysqli_query($conexion,
      JOIN usuarios u ON pe.id_usuario = u.id_usuario
      LEFT JOIN pagos pa ON pa.id_pedido = pe.id_pedido
      ORDER BY pe.id_pedido DESC");
+
+// Funciones de ayuda.
+function e($texto) { return htmlspecialchars($texto ?? "", ENT_QUOTES, "UTF-8"); }   // evita XSS
+function precio($valor) { return "$ " . number_format($valor, 0, ",", "."); }        // 18500 → $ 18.500
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -52,63 +78,95 @@ $pedidos = mysqli_query($conexion,
 </head>
 <body>
 
-  <!-- ===== Encabezado del panel ===== -->
+  <?php if ($aviso !== ""): ?>
+    <div class="toast"><?= e($aviso) ?></div>   <!-- aviso flotante que desaparece solo -->
+  <?php endif; ?>
+
+  <!-- ===== Encabezado del panel =====
+       e() usa htmlspecialchars(): si el texto tuviera código HTML o JavaScript,
+       se ve como texto y no se ejecuta (protección XSS). -->
   <header class="header">
     <div class="contenedor">
       <a href="index.php" class="marca"><img src="img/logo.svg" alt="Logo de Capa3D"><b>Capa<span>3D</span></b></a>
-      <!-- htmlspecialchars() muestra el texto de forma segura: si tuviera código
-           HTML o JavaScript, se ve como texto y no se ejecuta (protección XSS). -->
-      <?php /* La etiqueta corta "<?=" es lo mismo que "echo": imprime el valor en la página. */ ?>
-      <span>Hola, <?= htmlspecialchars($_SESSION["nombre"]) ?> · <a href="index.php">Ver tienda</a> · <a href="logout.php">Cerrar sesión</a></span>
+      <div class="acciones">
+        <span class="usuario">Hola, <b><?= e($_SESSION["nombre"]) ?></b></span>
+        <a href="index.php" class="btn btn-borde-oscuro">Ver tienda</a>
+        <a href="logout.php" class="btn btn-borde-oscuro">Cerrar sesión</a>
+      </div>
     </div>
   </header>
 
   <main class="seccion">
     <div class="contenedor">
-      <h2>Panel de administración</h2>
-      <p class="sub">Productos cargados en la base de datos.</p>
 
-      <!-- Tabla de productos -->
-      <table class="tabla">
-        <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr>
-        <?php
-        // Recorre los productos uno por uno. mysqli_fetch_assoc() devuelve la
-        // siguiente fila; cuando no hay más devuelve null y el while termina.
-        while ($p = mysqli_fetch_assoc($productos)):
-        ?>
-          <tr>
-            <td><?= htmlspecialchars($p["nombre"]) ?></td>
-            <td><?= htmlspecialchars($p["categoria"]) ?></td>
-            <!-- number_format() muestra el precio con punto de miles: 18500 → 18.500 -->
-            <td>$ <?= number_format($p["precio"], 0, ",", ".") ?></td>
-            <td><?= $p["stock"] ?></td>
-          </tr>
-        <?php endwhile; ?>
-      </table>
+      <!-- ===== 1. Productos ===== -->
+      <div class="panel-titulo">
+        <div>
+          <span class="sobretitulo">Panel de administración</span>
+          <h2>Productos</h2>
+          <p class="sub">Todos los productos de la base de datos. Los ocultos no se ven en la tienda.</p>
+        </div>
+        <a href="producto.php" class="btn btn-naranja">+ Nuevo producto</a>
+      </div>
 
-      <!-- ===== Pedidos recibidos ===== -->
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <tr><th></th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr>
+          <?php
+          // Recorre los productos uno por uno. mysqli_fetch_assoc() devuelve la
+          // siguiente fila; cuando no hay más devuelve null y el while termina.
+          while ($p = mysqli_fetch_assoc($productos)):
+              // Color del stock: rojo si no hay, ámbar si quedan menos de 10.
+              $claseStock = $p["stock"] == 0 ? "stock-no" : ($p["stock"] < 10 ? "stock-poco" : "stock-ok");
+          ?>
+            <!-- La clase "fila-oculta" atenúa la fila de los productos ocultos. -->
+            <tr class="<?= $p["activo"] ? "" : "fila-oculta" ?>">
+              <td class="celda-emoji"><?= e($p["imagen"]) ?></td>
+              <td><?= e($p["nombre"]) ?></td>
+              <td><?= e($p["categoria"]) ?></td>
+              <td><?= precio($p["precio"]) ?></td>
+              <td><span class="stock <?= $claseStock ?>"><?= $p["stock"] ?></span></td>
+              <td><span class="estado <?= $p["activo"] ? "estado-pagado" : "" ?>"><?= $p["activo"] ? "Visible" : "Oculto" ?></span></td>
+              <td class="celda-acciones">
+                <!-- Editar: abre el formulario con los datos de este producto. -->
+                <a href="producto.php?id=<?= $p["id_producto"] ?>" class="btn btn-borde-oscuro btn-chico">Editar</a>
+                <!-- Ocultar / Mostrar: un mini formulario que manda la acción por POST. -->
+                <form method="post">
+                  <input type="hidden" name="accion" value="visibilidad">
+                  <input type="hidden" name="id" value="<?= $p["id_producto"] ?>">
+                  <button type="submit" class="btn btn-borde-oscuro btn-chico"><?= $p["activo"] ? "Ocultar" : "Mostrar" ?></button>
+                </form>
+              </td>
+            </tr>
+          <?php endwhile; ?>
+        </table>
+      </div>
+
+      <!-- ===== 2. Pedidos recibidos ===== -->
       <h2 style="margin-top:48px;">Pedidos</h2>
-      <p class="sub">Pedidos de los clientes y el resultado de su pago (simulado con QR).</p>
-      <table class="tabla">
-        <tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Pago</th></tr>
-        <?php
-        // mysqli_num_rows() = cuántas filas devolvió la consulta.
-        if (mysqli_num_rows($pedidos) === 0):
-        ?>
-          <tr><td colspan="6">Todavía no hay pedidos.</td></tr>
-        <?php endif; ?>
-        <?php while ($pe = mysqli_fetch_assoc($pedidos)): ?>
-          <tr>
-            <td>#<?= $pe["id_pedido"] ?></td>
-            <td><?= htmlspecialchars($pe["nombre"] . " " . $pe["apellido"]) ?></td>
-            <td><?= date("d/m/Y H:i", strtotime($pe["fecha"])) ?></td>
-            <td>$ <?= number_format($pe["total"], 0, ",", ".") ?></td>
-            <td><span class="estado estado-<?= htmlspecialchars($pe["estado"]) ?>"><?= htmlspecialchars(ucfirst($pe["estado"])) ?></span></td>
-            <!-- Si hubo un intento de pago, mostramos su estado y el código; si no, una raya. -->
-            <td><?= $pe["estado_pago"] ? htmlspecialchars(ucfirst($pe["estado_pago"]) . " · " . $pe["codigo_transaccion"]) : "—" ?></td>
-          </tr>
-        <?php endwhile; ?>
-      </table>
+      <p class="sub" style="margin-bottom:16px;">Pedidos de los clientes y el resultado de su pago (simulado con QR).</p>
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Pago</th></tr>
+          <?php
+          // mysqli_num_rows() = cuántas filas devolvió la consulta.
+          if (mysqli_num_rows($pedidos) === 0):
+          ?>
+            <tr><td colspan="6">Todavía no hay pedidos.</td></tr>
+          <?php endif; ?>
+          <?php while ($pe = mysqli_fetch_assoc($pedidos)): ?>
+            <tr>
+              <td>#<?= $pe["id_pedido"] ?></td>
+              <td><?= e($pe["nombre"] . " " . $pe["apellido"]) ?></td>
+              <td><?= date("d/m/Y H:i", strtotime($pe["fecha"])) ?></td>
+              <td><?= precio($pe["total"]) ?></td>
+              <td><span class="estado estado-<?= e($pe["estado"]) ?>"><?= e(ucfirst($pe["estado"])) ?></span></td>
+              <!-- Si hubo un intento de pago, mostramos su estado y el código; si no, una raya. -->
+              <td><?= $pe["estado_pago"] ? e(ucfirst($pe["estado_pago"]) . " · " . $pe["codigo_transaccion"]) : "—" ?></td>
+            </tr>
+          <?php endwhile; ?>
+        </table>
+      </div>
     </div>
   </main>
 </body>

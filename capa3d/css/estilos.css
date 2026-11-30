@@ -17,6 +17,7 @@
      8. Catálogo (barra fija)    16. Adaptable a tablet y celular
                                  17. Sesión, carrito y pedidos
                                  18. Pago con QR (simulación)
+                                 19. Alta y edición de productos (admin)
    ===================================================================== */
 
 
@@ -668,4 +669,74 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @media (max-width: 820px) {
   .pago { grid-template-columns: 1fr; }
   .pago-qr { padding: 22px; }
+}
+
+
+/* =====================================================================
+   19. Panel del admin: alta y edición de productos (admin.php, producto.php)
+   ===================================================================== */
+
+/* Título del panel con el botón "+ Nuevo producto" a la derecha. */
+.panel-titulo { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.panel-titulo h2 { margin: 4px 0; }
+
+.tabla-scroll { overflow-x: auto; }                  /* en el celular la tabla se desliza de costado */
+.celda-emoji { font-size: 1.5rem; width: 48px; text-align: center; }
+.celda-acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+.celda-acciones form { margin: 0; }
+.fila-oculta td { opacity: .5; }                     /* productos ocultos: fila atenuada */
+.fila-oculta .celda-acciones { opacity: 1; }         /* ...pero los botones se ven bien */
+.tabla .stock::before { display: none; }             /* en la tabla, el stock sin puntito */
+
+/* Caja roja con la lista de errores de la validación. */
+.errores { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; }
+.errores ul { list-style: disc; padding-left: 20px; margin-top: 6px; }
+
+/* Editor: formulario a la izquierda y vista previa a la derecha. */
+.editor { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+.editor-form { background: var(--blanco); border: 1px solid var(--borde); border-radius: 18px; padding: 26px; box-shadow: var(--sombra); }
+.fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fila-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* Menús desplegables y cuadros de texto con el mismo estilo que los campos. */
+.campo select, .campo textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 10px;
+  font-size: 1rem; font-family: inherit; background: #FBFCFE;
+}
+.campo textarea { resize: vertical; }
+.campo select:focus, .campo textarea:focus { outline: 3px solid rgba(37,99,235,.18); border-color: var(--azul-claro); background: #fff; }
+.campo label small { color: var(--gris); font-weight: 500; }
+.etiqueta-campo { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 6px; }
+
+/* Selector de ícono: los botones de radio se esconden y se muestra el emoji
+   en un cuadradito. El que está elegido (:checked) se marca con borde naranja. */
+.selector-emoji { display: flex; flex-wrap: wrap; gap: 6px; }
+.selector-emoji label { position: relative; }
+/* Radio invisible pero funcional. width/height en 1px: si no, heredaría
+   "width: 100%" de .campo input y se saldría de la página. */
+.campo .selector-emoji input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.selector-emoji span {
+  display: grid; place-items: center; width: 40px; height: 40px; font-size: 1.3rem; cursor: pointer;
+  border: 1px solid var(--borde); border-radius: 10px; background: #FBFCFE; transition: .15s;
+}
+.selector-emoji span:hover { border-color: var(--azul); }
+.selector-emoji input:checked + span { border: 2px solid var(--naranja); background: #FFF7ED; }   /* "+" = el span que sigue al radio */
+.selector-emoji input:focus-visible + span { outline: 3px solid rgba(37,99,235,.3); }          /* se ve al navegar con teclado */
+
+.check { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; cursor: pointer; margin-top: 4px; }
+.check input { width: 18px; height: 18px; accent-color: var(--naranja); }   /* accent-color: color del tilde */
+.editor-botones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 18px; border-top: 1px dashed var(--borde); }
+
+/* Vista previa: queda fija al bajar (sticky). */
+.vista-previa { position: sticky; top: calc(var(--alto-header) + 16px); display: grid; gap: 10px; }
+.vista-previa .producto:hover { transform: none; }
+.vp-oculto { font-size: .85rem; color: var(--ambar); font-weight: 600; text-align: center; }
+
+@media (max-width: 900px) {
+  .editor { grid-template-columns: 1fr; }
+  .vista-previa { position: static; max-width: 320px; }
+}
+@media (max-width: 560px) {
+  .fila-2, .fila-3 { grid-template-columns: 1fr; }
+  .editor-form { padding: 18px; }
 }
