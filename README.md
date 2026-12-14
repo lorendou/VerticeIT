@@ -47,15 +47,17 @@ El sitio funciona completo sin JavaScript; el JS solo agrega interacciones encim
 | Archivo | Qué hace |
 | --- | --- |
 | `index.php` | Tienda: arma el catálogo con los productos de la base y muestra "Hola, nombre" y el contador del carrito si se inició sesión |
+| `ver.php` | Página de detalle de cada producto, con las preguntas al vendedor: cualquiera las lee y los clientes con sesión iniciada pueden preguntar |
 | `carrito.php` | Carrito guardado en la sesión (agregar, sumar, restar, quitar, vaciar) y confirmación del pedido en las tablas `pedidos` y `detalle_pedido` |
 | `pagar.php` | Pago con QR **simulado** (no cobra de verdad): aprobado → descuenta stock, guarda en `pagos` y el pedido pasa a "pagado"; rechazado → se puede reintentar |
 | `login.html` + `login.php` | Inicio de sesión; redirige según el rol (cliente o admin) |
 | `registro.html` + `registro.php` | Registro de clientes; guarda la contraseña con `password_hash()` |
-| `admin.php` | Panel del administrador: productos (nuevo, editar, ocultar/mostrar) y pedidos con su pago |
+| `admin.php` | Panel del administrador: productos (nuevo, editar, ocultar/mostrar), pedidos con su pago y preguntas de los clientes para responder |
 | `producto.php` | Formulario para cargar o editar un producto, con validación y vista previa en vivo de la tarjeta (JavaScript) |
 | `logout.php` | Cierra la sesión |
 | `conexion.php` | Conexión a la base `capa3d_db` |
-| `sql/capa3d_db.sql` | Crea la base `capa3d_db` con sus 6 tablas, PK, FK y datos de ejemplo (12 productos, 2 usuarios) |
+| `sql/capa3d_db.sql` | Crea la base `capa3d_db` con sus 7 tablas, PK, FK y datos de ejemplo (12 productos, 2 usuarios, 2 preguntas) |
+| `sql/agregar_preguntas.sql` | Agrega la tabla `preguntas` a una base importada antes de que existiera esa función. En una instalación nueva **no hace falta** |
 | `css/estilos.css` | Estilos de la tienda |
 | `img/logo.svg` | Logo de Capa3D |
 
